@@ -8,6 +8,7 @@ Static GitHub Pages site. No build step, no package manager, no tests.
 - Custom domain `pt-shorts.gr` — CNAME at repo root AND `docs/CNAME` both needed.
 - `git push origin main` → auto-deploys. No action / workflow file.
 - Pre-commit hooks via Husky: run `npm install` after clone. Hook runs `npm run format && git add -A && npm run validate`.
+- Feature-branch previews: `.github/workflows/preview.yml` deploys `docs/` to `https://pt-shorts-<branch>.surge.sh` on push, comments the URL on the commit, and tears the preview down when the branch is deleted. Requires the `SURGE_TOKEN` repo secret.
 
 ## Validation (`npm run validate`)
 
@@ -25,6 +26,6 @@ Static GitHub Pages site. No build step, no package manager, no tests.
 
 - FilmFreeway submission button: `docs/index.html:503` — update URL yearly.
 - Instagram / Facebook links in footer at bottom.
-- The 2025 recap archive lives at `docs/2025/index.html` (separate page linked from footer).
+- The homepage is the current (2027) edition; past editions are archived at `docs/2026/index.html` and `docs/2025/index.html`.
 - Award pages live under `docs/assets/awards/`.
 - Judge bios reference profile images under `docs/assets/`.

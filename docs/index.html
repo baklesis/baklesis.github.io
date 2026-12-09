@@ -4,20 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta property="og:image" content="https://pt-shorts.gr/docs/assets/logo-negative.svg" />
-    <title>pt-shorts: Potidania Film Festival</title>
+    <meta
+      name="description"
+      content="pt-shorts: Potidania Film Festival — cinema at 850m. Submissions for the 3rd edition are open on FilmFreeway until March 31, 2027."
+    />
+    <title>pt-shorts: Potidania Film Festival — 2027</title>
     <link rel="icon" type="image/x-icon" href="/docs/assets/logo-negative.svg" />
     <style>
       :root {
         --primary-color: #000000;
         --secondary-color: #000000;
+        --accent-color: #b670f9;
+        --accent-dark: #8e44ad;
         --background-color: #ffffff;
         --text-color: #000000;
+        --muted-color: #4a4a4a;
+        --tint-color: #f7f6f9;
       }
 
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
       }
 
       body {
@@ -27,95 +39,17 @@
         color: var(--text-color);
       }
 
-      .center-align {
-        text-align: center;
-      }
-
-      /* 1. Container to center the inline anchor tag */
-      .button-container {
-        text-align: center; /* Centers the content inside this div */
-        padding-top: 20px; /* Optional: adds some space around the button */
-      }
-
-      /* 2. Hover effect: make the button slightly smaller on hover */
-      .submission-button:hover {
-        opacity: 0.9; /* Slightly transparent */
-        transform: scale(0.98); /* Shrinks the button a tiny bit */
-        transition:
-          transform 0.2s ease-in-out,
-          opacity 0.2s ease-in-out; /* Smooth transition */
-      }
-
-      /* Optional: Ensure the default state has a transition for a smooth starting point */
-      .submission-button {
-        display: inline-block; /* Essential for transform to work */
-        transition:
-          transform 0.2s ease-in-out,
-          opacity 0.2s ease-in-out;
-      }
-
-      .video-container {
-        max-width: 100%;
-        height: auto;
-        border-radius: 8px;
-        margin: 15px auto;
-        display: block;
-      }
-
-      .video-container iframe {
-        width: 100%;
-        /* Standard YouTube width */
-        aspect-ratio: 16 / 9;
-        /* Maintain 16:9 ratio */
-        border: 0;
-        /* Remove default iframe border */
-      }
-
-      .sponsor-logo {
-        max-width: 100%;
-        height: auto;
-        border-radius: 8px;
-        margin: 15px auto;
-        display: block;
-      }
-
-      /* Hide Tablet and Mobile images by default */
-      .tablet-image,
-      .mobile-image {
-        display: none;
-      }
-
-      /* --- TABLET VIEW (up to 1024px) --- */
-      @media screen and (max-width: 1024px) {
-        .desktop-image {
-          display: none; /* Hide PC image */
-        }
-        .tablet-image {
-          display: block; /* Show Tablet image */
-        }
-      }
-
-      /* --- MOBILE VIEW (up to 600px) --- */
-      @media screen and (max-width: 600px) {
-        .tablet-image {
-          display: none; /* Hide Tablet image */
-        }
-        .mobile-image {
-          display: block; /* Show Mobile image */
-        }
-      }
-
-      ul {
+      ul,
+      ol {
         padding-left: 30px;
       }
 
       .container {
-        width: 90%;
-        max-width: 1200px;
+        width: min(1100px, 90%);
         margin: 0 auto;
-        padding: 20px;
       }
 
+      /* ---------- Header ---------- */
       header {
         background-color: var(--primary-color);
         color: white;
@@ -127,23 +61,13 @@
       }
 
       .logo {
-        width: 300px;
-        height: 300px;
+        width: 220px;
+        height: 220px;
         border-radius: 40%;
         object-fit: cover;
-        margin-bottom: 1px;
       }
 
-      header h1 {
-        font-size: 2.5rem;
-        margin-bottom: 10px;
-      }
-
-      section {
-        scroll-margin-top: 20px;
-        /* Adjust based on the navbar height */
-      }
-
+      /* ---------- Navigation ---------- */
       .topnav {
         overflow: hidden;
         position: sticky;
@@ -162,14 +86,18 @@
         font-size: 17px;
       }
 
-      .topnav a:hover {
-        background-color: #b670f9;
+      .topnav a:hover,
+      .topnav a.active {
+        background-color: var(--accent-color);
         color: black;
       }
 
-      .topnav a.active {
-        background-color: #b670f9;
-        color: black;
+      .topnav a.social {
+        padding: 12px 10px;
+      }
+
+      .topnav a.social img {
+        display: block;
       }
 
       .topnav .icon {
@@ -210,55 +138,291 @@
         }
       }
 
-      section {
-        margin-bottom: 40px;
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        color: #ffffff;
+        text-align: center;
       }
 
-      section h2 {
-        border-bottom: 3px solid var(--secondary-color);
-        padding-bottom: 10px;
-        margin-bottom: 20px;
+      .hero img {
+        display: block;
+        width: 100%;
+        height: clamp(360px, 62vh, 620px);
+        object-fit: cover;
+      }
+
+      .hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.6) 100%);
+      }
+
+      .hero-content {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+        padding: 24px 20px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 6vw, 4.2rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+
+      .hero p {
+        font-size: clamp(1rem, 1.6vw, 1.2rem);
+        max-width: 720px;
+      }
+
+      .hero .hero-open {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.95rem;
+        color: #f0d9ff;
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-block;
+        padding: 15px 30px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent-dark), var(--accent-color));
+        color: #ffffff;
+        box-shadow: 0 12px 24px rgba(142, 68, 173, 0.35);
+      }
+
+      .btn-primary:hover,
+      .btn-primary:focus {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 18px 30px rgba(142, 68, 173, 0.45);
+        background: linear-gradient(135deg, #a259e9, #d09cff);
+      }
+
+      .btn-outline {
+        border: 2px solid var(--primary-color);
         color: var(--primary-color);
       }
 
-      /* Styling for new images in sections */
-      section img.section-image {
+      .btn-outline:hover,
+      .btn-outline:focus {
+        background-color: var(--primary-color);
+        color: #ffffff;
+      }
+
+      /* ---------- Sections ---------- */
+      .band {
+        padding: 56px 0;
+        scroll-margin-top: 56px;
+      }
+
+      .band-tint {
+        background-color: var(--tint-color);
+      }
+
+      .band-dark {
+        background-color: #0b0b0d;
+        color: #f4f4f4;
+      }
+
+      .band-dark h2 {
+        color: #ffffff;
+        border-bottom-color: var(--accent-color);
+      }
+
+      .band h2 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        border-bottom: 3px solid var(--secondary-color);
+        padding-bottom: 10px;
+        margin-bottom: 22px;
+      }
+
+      .band p + p {
+        margin-top: 14px;
+      }
+
+      .lead {
+        font-size: 1.1rem;
+      }
+
+      .tagline {
+        margin-top: 18px;
+        font-weight: 700;
+        color: var(--accent-dark);
+      }
+
+      .band-dark .tagline {
+        color: #d9b3ff;
+      }
+
+      .section-image {
         max-width: 100%;
         height: auto;
-        border-radius: 8px;
-        margin: 15px auto;
+        border-radius: 10px;
+        margin: 22px auto;
         display: block;
       }
 
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        margin-top: 26px;
+      }
+
+      .deadline {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background-color: rgba(182, 112, 249, 0.15);
+        border: 1px solid rgba(182, 112, 249, 0.5);
+        font-weight: 700;
+      }
+
+      /* ---------- Numbers ---------- */
+      .numbers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 18px;
+        margin: 26px 0;
+        text-align: center;
+      }
+
+      .number-value {
+        display: block;
+        font-size: 2.3rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--accent-dark);
+      }
+
+      .band-dark .number-value {
+        color: #d09cff;
+      }
+
+      .number-label {
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--muted-color);
+      }
+
+      .band-dark .number-label {
+        color: #c9c9c9;
+      }
+
+      /* ---------- Gallery ---------- */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .gallery-grid img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+      }
+
+      @media (max-width: 700px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .strip-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .strip-grid img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+      }
+
+      @media (max-width: 700px) {
+        .strip-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- Film list ---------- */
+      .section-label {
+        font-weight: 700;
+        margin-top: 22px;
+        margin-bottom: 6px;
+      }
+
+      .film-list {
+        margin-left: 30px;
+      }
+
+      .film-list li {
+        padding: 6px 0;
+        border-bottom: 1px solid #eaeaea;
+      }
+
+      .film-list li:last-child {
+        border-bottom: none;
+      }
+
+      /* ---------- Team ---------- */
       .team-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(280px, 1fr));
         gap: 10px;
+        margin-top: 24px;
       }
 
       @media screen and (max-width: 800px) {
         .team-grid {
-          display: grid;
           grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-          gap: 10px;
         }
       }
 
       .team-member {
-        background-color: #b670f9;
+        background-color: var(--accent-color);
         border-radius: 10px;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         padding: 10px;
         text-align: justify;
         transition: transform 0.3s ease;
         display: flex;
-        /* Use flexbox for layout */
         flex-direction: column;
-        /* Stack children vertically */
       }
 
       .team-member:hover {
-        transform: scale(1.05);
+        transform: scale(1.03);
       }
 
       .team-member img {
@@ -268,7 +432,6 @@
         height: 150px;
         border-radius: 70%;
         object-fit: cover;
-        /* Ensures images cover the area */
       }
 
       .team-member h3 {
@@ -282,67 +445,16 @@
         margin-bottom: 5px;
       }
 
-      .submit-section {
-        background-color: #f9f9f9;
-        padding: 40px 0;
-        text-align: center;
-      }
-
-      .submit-button {
-        background-color: var(--secondary-color);
-        color: white;
-        border: none;
-        padding: 10px 15px;
-        border-radius: 5px;
-        cursor: pointer;
-        transition: background-color 0.3s ease;
-      }
-
-      .submit-button:hover {
-        background-color: #2980b9;
-      }
-
-      .submission-closed {
-        display: inline-block;
-        padding: 14px 22px;
-        background-color: #e0e0e0;
-        color: #555555;
-        border: 1px solid #cccccc;
-        border-radius: 999px;
-        font-weight: 700;
-        text-align: center;
-        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
-      }
-
-      .submission-closed strong {
-        color: #222222;
-      }
-
-      .submission-button.disabled {
-        opacity: 0.65;
-        cursor: not-allowed;
-        pointer-events: none;
-      }
-
-      .submission-status {
-        margin-top: 14px;
-        color: #555555;
-        font-weight: 700;
-      }
-
       .bio {
         max-height: 150px;
-        /* Adjust based on the desired initial visible height */
         max-width: 300px;
         overflow: hidden;
         transition: max-height 0.3s ease;
         flex-grow: 1;
-        /* Allows bio to take available space */
       }
 
       .bio.expanded {
         max-height: none;
-        /* Allow full content visibility */
       }
 
       .toggle-btn {
@@ -355,116 +467,81 @@
         border-radius: 5px;
         transition: background-color 0.3s ease;
         align-self: flex-start;
-        /* Aligns button to the start of the flex item */
       }
 
       .toggle-btn:hover {
         background-color: #2980b9;
       }
 
-      /* New styles for awards section */
-      .award-item {
-        margin-bottom: 25px;
+      /* ---------- Awards / masterclasses ---------- */
+      .awards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        margin-top: 24px;
       }
 
-      .award-item h3 {
-        font-size: 1.25rem;
-        color: var(--primary-color);
-        margin-bottom: 5px;
+      .awards-grid img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        display: block;
       }
 
-      .award-item p {
-        margin-left: 10px;
-        font-style: italic;
+      .masterclass-list {
+        margin-top: 18px;
       }
 
-      /* New styles for masterclasses */
       .masterclass-item {
-        margin-bottom: 30px;
+        margin-bottom: 22px;
       }
 
       .masterclass-item h3 {
-        font-size: 1.25rem;
-        color: var(--primary-color);
-        margin-bottom: 10px;
+        font-size: 1.15rem;
+        margin-bottom: 4px;
       }
 
-      .masterclass-item img {
-        max-width: 600px;
+      .masterclass-item p {
+        margin-left: 0;
       }
 
-      .experience-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        margin-top: 15px;
-      }
-
-      .experience-item {
-        background-color: #f9f9f9;
+      /* ---------- Sponsors ---------- */
+      .sponsor-logo {
+        max-width: 100%;
+        height: auto;
         border-radius: 8px;
-        padding: 20px;
-        text-align: center;
-      }
-
-      .experience-item h4 {
-        margin-bottom: 10px;
-      }
-
-      .experience-item a.experience-button {
+        margin: 15px auto;
         display: block;
-        width: fit-content;
-        margin: 18px auto 0;
-        padding: 14px 22px;
-        background: linear-gradient(135deg, #8e44ad, #b670f9);
-        color: #ffffff;
-        text-decoration: none;
-        border-radius: 14px;
-        font-weight: 700;
-        box-shadow: 0 12px 24px rgba(182, 112, 249, 0.28);
-        transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease,
-          background 0.2s ease;
       }
 
-      .experience-item a.experience-button:hover,
-      .experience-item a.experience-button:focus {
-        transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 18px 30px rgba(182, 112, 249, 0.35);
-        background: linear-gradient(135deg, #a259e9, #d09cff);
-      }
-
-      .experience-item a.experience-button:focus {
-        outline: 3px solid rgba(182, 112, 249, 0.45);
-        outline-offset: 4px;
-      }
-
-      #selection ol {
-        /* list-style: none; */
-        margin-left: 30px;
-      }
-
-      #selection ol li {
-        padding: 6px 0;
-        border-bottom: 1px solid #eee;
-      }
-
-      #selection ol li:last-child {
-        border-bottom: none;
-      }
-
-      @media (max-width: 600px) {
-        .experience-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
+      /* ---------- Footer ---------- */
       footer {
         background-color: var(--primary-color);
         color: white;
         text-align: center;
-        padding: 1rem 0;
+        padding: 30px 20px 36px;
+      }
+
+      footer a {
+        color: #ffffff;
+      }
+
+      .footer-socials {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 14px;
+      }
+
+      .footer-links {
+        margin-top: 18px;
+        font-size: 0.9rem;
+        color: #cccccc;
+      }
+
+      .footer-links a {
+        color: #cccccc;
       }
 
       @media (max-width: 768px) {
@@ -478,314 +555,371 @@
 
   <body>
     <header>
-      <img src="assets/logo-negative.svg" alt="PT-Shorts Logo" class="logo" />
+      <img src="assets/logo-negative.svg" alt="pt-shorts logo" class="logo" />
     </header>
 
-    <!-- Navigation bar updated to remove links to deleted sections -->
     <nav class="topnav" id="myTopnav">
-      <a href="#experience" class="nav-link">Experience</a>
-      <a href="#selection" class="nav-link">Selection</a>
+      <a href="#submit" class="nav-link">Submit</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#edition-2026" class="nav-link">2026</a>
       <a href="#potidania" class="nav-link">Potidania</a>
       <a href="#team" class="nav-link">Team</a>
-      <a href="/2025/" class="nav-link">2025</a>
-      <a href="https://www.instagram.com/ptshorts_filmfestival/" target="_blank"
+      <a href="#sponsors" class="nav-link">Sponsors</a>
+      <a
+        href="https://www.instagram.com/ptshorts_filmfestival/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social"
+        aria-label="Instagram"
         ><img src="assets/logos/Instagram_Glyph_White.svg" width="25" height="25" alt="Instagram"
       /></a>
-      <a href="https://www.facebook.com/profile.php?id=61572843686159" target="_blank"
+      <a
+        href="https://www.facebook.com/profile.php?id=61572843686159"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social"
+        aria-label="Facebook"
         ><img src="assets/logos/Facebook_Logo_Secondary.png" width="25" height="25" alt="Facebook"
       /></a>
-      <a href="javascript:void(0);" class="icon" onclick="toggleNav()">
-        &#9776;
-        <!-- Hamburger icon -->
-      </a>
+      <a href="javascript:void(0);" class="icon" onclick="toggleNav()" aria-label="Open menu"> &#9776; </a>
     </nav>
 
-    <main class="container">
-      <section id="experience">
-        <h2>Experience the 2nd pt-shorts: Potidania Film Festival</h2>
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <img src="assets/2026/hero.jpg" alt="Audience watching a film at the open-air theatre in Potidania" />
+        <div class="hero-content">
+          <h1>Cinema at 850m.</h1>
+          <p>
+            A short film festival bringing filmmakers, audiences, and stories from around the world together in the
+            mountain village of Potidania, Greece.
+          </p>
+          <p class="hero-open">Submissions for the 3rd pt-shorts are now open!</p>
+          <a class="btn btn-primary" href="https://filmfreeway.com/pt-shorts" target="_blank" rel="noopener noreferrer"
+            >Submit on FilmFreeway</a
+          >
+        </div>
+      </section>
 
-        <img src="./assets/registration/ptshorts-2026.png" alt="pt-shorts 2026" class="section-image" />
-
-        <p>
-          <strong>25–26 July 2026 | Potidania, Dorida, Greece</strong>
-        </p>
-        <p>
-          The 2nd edition of pt-shorts returns to Potidania, transforming a mountain village into an open meeting point
-          for cinema, creativity and people.
-        </p>
-
-        <p>
-          <br />
-          Over two days, visitors and creators will experience:
-        </p>
-
-        <ul>
-          <li>
-            <strong>Film Screenings:</strong> 12 Greek and international short films projected under Potidania’s starry
-            sky
-          </li>
-          <li>
-            <strong>Masterclasses & Workshops:</strong> Four certified masterclasses and workshops led by professionals
-            from the film industry.
-          </li>
-          <li><strong>Topics and speakers</strong> will be announced soon.</li>
-          <li><strong>Press Conference (Q&A):</strong> Meet filmmakers, and learn more about their films.</li>
-          <li>
-            <strong>Jury & Awards:</strong> The official jury and festival program for the 2026 edition will be
-            announced soon.
-          </li>
-          <li>
-            <strong>Community & Village Experience:</strong> A festival connected to the local community and the unique
-            atmosphere of Potidania.
-          </li>
-          <li>
-            <strong>Hospitality Experience:</strong> Accommodation options, local food experiences and opportunities to
-            discover the area.
-          </li>
-          <li>
-            <strong>Music & Festival Moments:</strong> DJ sets, gatherings and experiences extending beyond the
-            screenings.
-          </li>
-        </ul>
-
-        <hr style="margin: 30px 0" />
-
-        <h3>Join the Experience</h3>
-
-        <div class="experience-grid">
-          <div class="experience-item">
-            <h4>Hospitality Registration</h4>
-            <p>Looking for accommodation or interested in hosting/supporting hospitality?</p>
-            <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSf2ogoOcj7VY2RE30-f4UJ5Eunpn6EvU9sAvjBbOHUxKQ82ew/viewform" target="_blank" rel="noopener noreferrer" class="experience-button">Sign the form</a></p>
-          </div>
-
-          <div class="experience-item">
-            <h4>Become a Volunteer</h4>
-            <p>Help us bring pt-shorts to life and become part of the festival team.</p>
-            <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdXYcr_MShGAdvpGgIl19E80mnRkibgQtHa3GxoCb2xxFTNPQ/viewform" target="_blank" rel="noopener noreferrer" class="experience-button">Sign the form</a></p>
+      <!-- OPEN CALL 2027 -->
+      <section class="band band-tint" id="submit">
+        <div class="container">
+          <h2>Your Film. Our Screen. 850m Above Sea Level.</h2>
+          <p class="lead">
+            Every film has a story to tell. Yours could be part of the next pt-shorts: Potidania Film Festival.
+          </p>
+          <p>
+            We’re inviting filmmakers from Greece and around the world to share their short films and become part of our
+            third edition in the summer of 2027.
+          </p>
+          <p>Submissions are now open on FilmFreeway.</p>
+          <p class="deadline">Deadline: March 31, 2027</p>
+          <div class="button-row">
+            <a
+              class="btn btn-primary"
+              href="https://filmfreeway.com/pt-shorts"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Submit on FilmFreeway</a
+            >
+            <a class="btn btn-outline" href="#about">About the festival</a>
           </div>
         </div>
       </section>
 
-      <section id="selection">
-        <h2>Our 2026 pt-shorts Official Selection</h2>
-
-        <img src="./assets/registration/selection-lineup.png" alt="selection lineup" class="section-image" />
-
-        <ol>
-          <li><strong>Children's Game</strong> by Philippe Chatard</li>
-          <li><strong>Quarter</strong> by Maja Górczak</li>
-          <li><strong>New Mexico</strong> by Antonis Goumas</li>
-          <li><strong>Samba Infinito</strong> by Leonardo Martinelli</li>
-          <li><strong>Dust to Dust</strong> by Dimitris Papathanasis</li>
-          <li><strong>Easter Day</strong> by Mykola Zasieiev</li>
-          <li><strong>Ya Hanouni</strong> by Lyna Tadount &amp; Sofian Chouaib</li>
-          <li><strong>The Professional Parent</strong> by Erik Jasaň</li>
-          <li><strong>Choice</strong> by Marko Crnogorski</li>
-          <li><strong>BOEING 237</strong> by Matthaios Anagnostopoolos &amp; Michail Karafyllis</li>
-          <li><strong>Nothing and Everything</strong> by Lia Tsalta</li>
-          <li><strong>Or How to Disappear</strong> by Giorgos Aggelopoolos</li>
-        </ol>
-      </section>
-
-      <!-- POTIDANIA section -->
-      <section id="potidania">
-        <h2>Potidania</h2>
-        <p>
-          Potidania, a small mountain village amphitheatrically built on the slopes of Mount Trikorfo, gazes upon the
-          high mountain ranges of Giona and Vardousia and, lower down, the artificial lake and river of Mornos. It’s
-          worth leaving behind the beautiful and picturesque Doric seaside for a while and, with just a 20-minute drive,
-          finding yourself in the majestic nature where greenery dominates everywhere in and around the village,
-          embraced by the vast fir forest. Stone fountains with cool, running water to quench your thirst, wooden
-          benches at stone vantage points to explore, countless hillsides and ravines to bring peace to your mind.
-          Scattered white chapels on the mountain revive traditional festivals throughout the year, while local taverns
-          offer traditional flavors. Marked trails guide you through the lush forest to the peak of Mount Trikorfo
-          (1,549 meters), where you can admire the entire Corinthian Gulf, stretching from Patras to Corinth. Potidania
-          aims to give you a small taste of its charms and invites you to visit and experience them up close.
-          <br /><br />You can find more information about Potidania on the village's
-          <a href="https://potidaneia.gr/" target="_blank">website</a>.
-        </p>
-
-        <div class="button-container">
-          <div class="submission-button disabled" title="Submissions are not currently open">
-            <!-- <img
-              src="https://public-assets.filmfreeway.com/submission_buttons/v2/sm_submission_btn@2x-purple-gradient.png"
-              title="Submissions are not currently open"
-              width="263"
-              height="49"
-              alt="FilmFreeway submissions currently closed"
-            /> -->
-          </div>
-          <p class="submission-status">Submissions are not currently open. Please check back soon for updates.</p>
+      <!-- ABOUT -->
+      <section class="band" id="about">
+        <div class="container">
+          <h2>More Than a Film Festival</h2>
+          <p>
+            Founded in 2025, pt-shorts: Potidania Film Festival brings independent cinema to the mountain village of
+            Potidania, in the region of Dorida, Greece.
+          </p>
+          <p>
+            Through short film screenings, masterclasses, workshops, and conversations with filmmakers, the festival
+            creates a meeting point for cinema, creativity, and community.
+          </p>
+          <p>
+            At 850 metres above sea level, filmmakers and audiences come together to share stories, exchange ideas, and
+            experience cinema beyond traditional screening spaces.
+          </p>
+          <p class="tagline">A festival where cinema meets community.</p>
         </div>
       </section>
 
-      <!-- TEAM section updated and reordered -->
-      <section id="team">
-        <h2>Festival Team</h2>
-        <div class="team-grid">
-          <div class="team-member">
-            <img src="assets/old-photos/chrysochoidis_profile copy.jpg" alt="Damianos Chrysochoides" />
-            <h3>Damianos Chrysochoidis</h3>
-            <h4>Co-Founder | Festival Director</h4>
-            <div class="bio">
-              <p>
-                Damianos began his studies at the Athens University of Economics and Business before pursuing his true
-                passion for filmmaking at SAE Athens in 2020. During his studies, he produced the multi award-winning
-                short On the Hill and directed the documentary KOUMI. His thesis film KAPPA is currently on the festival
-                circuit, including selections at Chania Film Festival and Microμ Film Festival. Alongside his creative
-                projects, Damianos freelances as a videographer for businesses, NGOs, and institutions. He is also a
-                member of the founding team of the greek NGO Ecogenia which promotes sustainability through civic
-                engagement, training and employment opportunities for young people. He co-founded pt-shorts: Potidania
-                Film Festival with Panagiotis after combining their common interests in movies and the betterment of
-                their village.
-              </p>
+      <!-- PREVIOUS EDITION 2026 -->
+      <section class="band band-tint" id="edition-2026">
+        <div class="container">
+          <h2>pt-shorts 2026</h2>
+          <p>
+            On July 25–26, 2026, the second pt-shorts: Potidania Film Festival brought filmmakers, film professionals,
+            and audiences from Greece and abroad together for two days dedicated to independent cinema.
+          </p>
+          <p>
+            With more than 600 attendees, the festival featured 12 short films from Greece and around the world, three
+            masterclasses, one workshop, filmmaker conversations, an awards ceremony, and two DJ sets.
+          </p>
+
+          <div class="numbers-grid">
+            <div>
+              <span class="number-value">600+</span>
+              <span class="number-label">Festival attendees</span>
             </div>
-            <button class="toggle-btn">Read More</button>
+            <div>
+              <span class="number-value">12</span>
+              <span class="number-label">Short films</span>
+            </div>
+            <div>
+              <span class="number-value">3</span>
+              <span class="number-label">Masterclasses</span>
+            </div>
+            <div>
+              <span class="number-value">1</span>
+              <span class="number-label">Workshop</span>
+            </div>
+            <div>
+              <span class="number-value">2</span>
+              <span class="number-label">Days of cinema</span>
+            </div>
+            <div>
+              <span class="number-value">6</span>
+              <span class="number-label">Awards</span>
+            </div>
           </div>
-          <div class="team-member">
-            <img src="assets/old-photos/DanaiTheologou.jpeg" alt="Danai Theologou" />
-            <h3>Danai Theologou</h3>
-            <h4>Community & Sponsorship Coordinator</h4>
-            <div class="bio">
-              <p>
-                Danai Theologou is a chemist and cinephile with an active presence in the world of festivals and
-                cultural organizing. She has previous experience coordinating volunteer initiatives as a member of a
-                student group at the Aristotle University of Thessaloniki. At pt-shorts, she holds the role of Community
-                & Sponsorship Coordinator, building relationships with the festival's supporters and audience,
-                coordinating collaborations, and ensuring a strong connection between the event and its community. Her
-                goal is to help maintain the festival's open, accessible, and vibrant character. Her deep love for
-                Potidania is the driving force behind her involvement in the organization.
-              </p>
-            </div>
-            <button class="toggle-btn">Read More</button>
+
+          <div class="strip-grid">
+            <img src="assets/2026/gallery-1.jpg" alt="Open-air screening at dusk in Potidania" />
+            <img src="assets/2026/gallery-4.jpg" alt="A visitor smiling during the festival" />
+            <img src="assets/2026/gallery-8.jpg" alt="The audience gathered for a night screening" />
           </div>
-          <div class="team-member">
-            <img src="assets/stella-profile.png" alt="Danai Theologou" />
-            <h3>Stella Theologou</h3>
-            <h4>Chief of Marketing</h4>
-            <div class="bio">
-              <p>
-                Stella studied Business Administration and Communication and began her career at OTE Group,
-                participating in the production of nationwide 360° campaigns and television projects — an experience
-                that revealed her passion for creative storytelling and production. She has since been actively involved
-                in the organization of volunteer initiatives and cultural events, driven by her love for art, people,
-                and collective creation. Deeply inspired by nature, cinema, and photography, Stella finds meaning in
-                bringing stories to life — both in front of and behind the lens. At pt·shorts: Potidania Film Festival,
-                she leads the communication strategy, highlighting the festival’s authentic bond between film,
-                community, and the breathtaking beauty of the mountains that surround it.
-              </p>
-            </div>
-            <button class="toggle-btn">Read More</button>
+
+          <div class="button-row">
+            <a class="btn btn-outline" href="/2026/">Explore the 2026 edition &rarr;</a>
           </div>
-          <div class="team-member">
-            <img src="assets/old-photos/tsatou_profile.jpeg" alt="Olga Tsatou" />
-            <h3>Olga Tsatou</h3>
-            <h4>Head of Programming</h4>
-            <div class="bio">
-              <p>
-                Olga graduated in 2023 from the Film Department of SAE Creative Media College. Her love for cinema and
-                the festival experience led her to volunteer in the process of film selection and the execution of
-                notable film festivals, such as the Athens International Film Festival (Nyxtes Premieras) and the Athens
-                Marathon Film Festival. The student documentary The Legend of Kavalawood, which she edited and produced,
-                competed in the National Student Section of the Drama Short Film Festival and received positive reviews
-                from Athinorama, Luben, and LIFO. She currently works as a production manager on short and feature
-                films.
-              </p>
+        </div>
+      </section>
+
+      <!-- POTIDANIA -->
+      <section class="band" id="potidania">
+        <div class="container">
+          <h2>Potidania. Where Cinema Meets the Mountains.</h2>
+          <img
+            src="assets/2026/potidania.jpg"
+            alt="The village of Potidania on the slopes of Mount Trikorfo"
+            class="section-image"
+          />
+          <p>
+            Nestled in the mountains of Dorida, at an altitude of 850 metres, Potidania is more than the home of
+            pt-shorts. It is an essential part of the festival experience.
+          </p>
+          <p>
+            Surrounded by nature, the village welcomes filmmakers, visitors, and volunteers, offering a setting where
+            cinema meets everyday life, hospitality, and community.
+          </p>
+          <p>
+            From open-air screenings beneath the summer sky to shared meals and conversations with locals, Potidania
+            gives the festival its unique character.
+          </p>
+          <p>
+            You can find more information about Potidania on the village’s
+            <a href="https://potidaneia.gr/" target="_blank" rel="noopener noreferrer">website</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- VOLUNTEERS -->
+      <section class="band band-tint" id="volunteers">
+        <div class="container">
+          <h2>The People Behind the Festival</h2>
+          <img
+            src="assets/2026/team.jpg"
+            alt="The pt-shorts 2026 volunteers in front of the open-air theatre"
+            class="section-image"
+          />
+          <p>
+            Behind every screening, event, and shared experience is a dedicated community of volunteers. From welcoming
+            filmmakers and audiences to coordinating activities and supporting festival operations, volunteers play an
+            essential role in bringing pt-shorts to life.
+          </p>
+          <p>
+            Together with the people of Potidania, they help create something that goes beyond a film festival: a
+            community built on collaboration, hospitality, and a shared love for cinema.
+          </p>
+          <p class="tagline">At pt-shorts, our volunteers are the heart of the festival.</p>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section class="band" id="team">
+        <div class="container">
+          <h2>The Team</h2>
+          <div class="team-grid">
+            <div class="team-member">
+              <img src="assets/old-photos/chrysochoidis_profile copy.jpg" alt="Damianos Chrysochoidis" />
+              <h3>Damianos Chrysochoidis</h3>
+              <h4>Co-Founder | Festival Director</h4>
+              <div class="bio">
+                <p>
+                  Damianos began his studies at the Athens University of Economics and Business before pursuing his true
+                  passion for filmmaking at SAE Athens in 2020. During his studies, he produced the multi award-winning
+                  short On the Hill and directed the documentary KOUMI. His thesis film KAPPA is currently on the
+                  festival circuit, including selections at Chania Film Festival and Microμ Film Festival. Alongside his
+                  creative projects, Damianos freelances as a videographer for businesses, NGOs, and institutions. He is
+                  also a member of the founding team of the greek NGO Ecogenia which promotes sustainability through
+                  civic engagement, training and employment opportunities for young people. He co-founded pt-shorts:
+                  Potidania Film Festival with Panagiotis after combining their common interests in movies and the
+                  betterment of their village.
+                </p>
+              </div>
+              <button class="toggle-btn">Read More</button>
             </div>
-            <button class="toggle-btn">Read More</button>
+            <div class="team-member">
+              <img src="assets/old-photos/DanaiTheologou.jpeg" alt="Danai Theologou" />
+              <h3>Danai Theologou</h3>
+              <h4>Community &amp; Sponsorship Coordinator</h4>
+              <div class="bio">
+                <p>
+                  Danai Theologou is a chemist and cinephile with an active presence in the world of festivals and
+                  cultural organizing. She has previous experience coordinating volunteer initiatives as a member of a
+                  student group at the Aristotle University of Thessaloniki. At pt-shorts, she holds the role of
+                  Community &amp; Sponsorship Coordinator, building relationships with the festival's supporters and
+                  audience, coordinating collaborations, and ensuring a strong connection between the event and its
+                  community. Her goal is to help maintain the festival's open, accessible, and vibrant character. Her
+                  deep love for Potidania is the driving force behind her involvement in the organization.
+                </p>
+              </div>
+              <button class="toggle-btn">Read More</button>
+            </div>
+            <div class="team-member">
+              <img src="assets/stella-profile.png" alt="Stella Theologou" />
+              <h3>Stella Theologou</h3>
+              <h4>Chief of Marketing</h4>
+              <div class="bio">
+                <p>
+                  Stella studied Business Administration and Communication and began her career at OTE Group,
+                  participating in the production of nationwide 360° campaigns and television projects — an experience
+                  that revealed her passion for creative storytelling and production. She has since been actively
+                  involved in the organization of volunteer initiatives and cultural events, driven by her love for art,
+                  people, and collective creation. Deeply inspired by nature, cinema, and photography, Stella finds
+                  meaning in bringing stories to life — both in front of and behind the lens. At pt·shorts: Potidania
+                  Film Festival, she leads the communication strategy, highlighting the festival’s authentic bond
+                  between film, community, and the breathtaking beauty of the mountains that surround it.
+                </p>
+              </div>
+              <button class="toggle-btn">Read More</button>
+            </div>
+            <div class="team-member">
+              <img src="assets/old-photos/tsatou_profile.jpeg" alt="Olga Tsatou" />
+              <h3>Olga Tsatou</h3>
+              <h4>Head of Programming</h4>
+              <div class="bio">
+                <p>
+                  Olga graduated in 2023 from the Film Department of SAE Creative Media College. Her love for cinema and
+                  the festival experience led her to volunteer in the process of film selection and the execution of
+                  notable film festivals, such as the Athens International Film Festival (Nyxtes Premieras) and the
+                  Athens Marathon Film Festival. The student documentary The Legend of Kavalawood, which she edited and
+                  produced, competed in the National Student Section of the Drama Short Film Festival and received
+                  positive reviews from Athinorama, Luben, and LIFO. She currently works as a production manager on
+                  short and feature films.
+                </p>
+              </div>
+              <button class="toggle-btn">Read More</button>
+            </div>
+            <div class="team-member">
+              <img src="assets/old-photos/stagakis_profile.png" alt="George Stagakis" />
+              <h3>George Stagakis</h3>
+              <h4>Head of Programming</h4>
+              <div class="bio">
+                <p>
+                  George completed his bachelor’s at SAE Athens (2020–2023). He has directed the short films On the Hill
+                  and Clementine, and edited the documentary Koumi. With 3 years of experience as a video editor for a
+                  prominent radio producer, he has also worked as a videographer and editor for two companies and a
+                  well-known Greek YouTuber. Additionally, he has directed and edited three music videos and co-directed
+                  a commercial for an NGO.
+                </p>
+              </div>
+              <button class="toggle-btn">Read More</button>
+            </div>
+            <div class="team-member">
+              <img src="assets/old-photos/avlamis_profile copy.png" alt="Konstantinos R. Avlamis" />
+              <h3>Konstantinos R. Avlamis</h3>
+              <h4>Head of Programming</h4>
+              <div class="bio">
+                <p>
+                  Konstantinos is a seasoned video production professional and creative storyteller with a passion for
+                  visual arts and cinema. With a background in video editing, and visual effects, Konstantinos has
+                  collaborated with diverse teams to bring compelling narratives to life. Holding a BA in Digital Film
+                  Production from SAE Institute Athens, he combines technical expertise with a deep appreciation for the
+                  art of filmmaking. With a robust portfolio, Konstantinos has worked on a variety of projects, in the
+                  post production process, including feature films, TV series, documentaries, social media campaigns,
+                  short films, and promotional content. His collaborations with production teams and creative agencies
+                  have enabled him to craft compelling narratives and impactful visuals that resonate with audiences.
+                </p>
+              </div>
+              <button class="toggle-btn">Read More</button>
+            </div>
           </div>
-          <div class="team-member">
-            <img src="assets/old-photos/stagakis_profile.png" alt="George Stagakis" />
-            <h3>George Stagakis</h3>
-            <h4>Head of Programming</h4>
-            <div class="bio">
-              <p>
-                George completed his bachelor’s at SAE Athens (2020–2023). He has directed the short films On the Hill
-                and Clementine, and edited the documentary Koumi. With 3 years of experience as a video editor for a
-                prominent radio producer, he has also worked as a videographer and editor for two companies and a
-                well-known Greek YouTuber. Additionally, he has directed and edited three music videos and co-directed a
-                commercial for an NGO.
-              </p>
-            </div>
-            <button class="toggle-btn">Read More</button>
-          </div>
-          <div class="team-member">
-            <img src="assets/old-photos/avlamis_profile copy.png" alt="Konstantinos R. Avlamis" />
-            <h3>Konstantinos R. Avlamis</h3>
-            <h4>Head of Programming</h4>
-            <div class="bio">
-              <p>
-                Konstantinos is a seasoned video production professional and creative storyteller with a passion for
-                visual arts and cinema. With a background in video editing, and visual effects, Konstantinos has
-                collaborated with diverse teams to bring compelling narratives to life. Holding a BA in Digital Film
-                Production from SAE Institute Athens, he combines technical expertise with a deep appreciation for the
-                art of filmmaking. With a robust portfolio, Konstantinos has worked on a variety of projects, in the
-                post production process, including feature films, TV series, documentaries, social media campaigns,
-                short films, and promotional content. His collaborations with production teams and creative agencies
-                have enabled him to craft compelling narratives and impactful visuals that resonate with audiences.
-              </p>
-            </div>
-            <button class="toggle-btn">Read More</button>
-          </div>
-          <div class="team-member">
-            <img src="assets/sotiria-profile.jpg" alt="Sotiria Sdoukou" />
-            <h3>Sotiria Sdoukou</h3>
-            <h4>Graphic Designer</h4>
-            <div class="bio">
-              <p>
-                Sotiria is a graphic designer, graduate of the Graphic Design & Visual Communication Department of the
-                University of West Attica with experience in the field of advertising since 2022. Her special love for
-                cinema and the fact that she grew up in a small village in Epirus, made her stick to the pt-shorts idea
-                from the beginning.
-              </p>
-            </div>
-            <button class="toggle-btn">Read More</button>
-          </div>
-          <div class="team-member">
-            <img src="assets/old-photos/baklesis_profile_old.jpg" alt="Panagiotis Baklesis" />
-            <h3>Panagiotis Baklesis</h3>
-            <h4>Co-Founder | Operations Director</h4>
-            <div class="bio">
-              <p>
-                Panagiotis is a software engineer, improviser, stand-up comedian, film buff and has Potidania in his
-                heart. He has experience in volunteering in his student years (AIESEC, board of EESTEC LC Patras). After
-                attending loads of film festivals with Damianos, he decided to embark on this adventure and handle the
-                operational side of pt-shorts / Potidania Film Festival.
-              </p>
-            </div>
-            <button class="toggle-btn">Read More</button>
+        </div>
+      </section>
+
+      <!-- BECOME A SPONSOR 2027 -->
+      <section class="band band-dark" id="sponsors">
+        <div class="container">
+          <h2>Become a Sponsor. Support Cinema at 850m.</h2>
+          <p>
+            As pt-shorts prepares for its third edition, we welcome businesses, organisations, and creative partners who
+            believe in the power of cinema, culture, and community.
+          </p>
+          <p>
+            Sponsoring pt-shorts offers an opportunity to connect with filmmakers and audiences, support independent
+            film, and contribute to a distinctive cultural experience in the mountain village of Potidania.
+          </p>
+          <p>
+            From festival visibility and creative activations to educational initiatives and community engagement, we
+            are open to developing meaningful partnerships tailored to each organisation.
+          </p>
+          <p class="tagline">Let’s create the next chapter of pt-shorts together.</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="mailto:communication@pt-shorts.gr">Become a Sponsor</a>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>&copy; 2026 pt-shorts: Potidania Film Festival</p>
-      <p>
-        Contact:
-        <a href="mailto:info@pt-shorts.gr" style="color: white; text-decoration: underline">info@pt-shorts.gr</a>
-        <a href="https://www.instagram.com/ptshorts_filmfestival/" target="_blank"
-          ><img src="assets/logos/Instagram_Glyph_White.svg" width="15" height="15" alt="Instagram"
-        /></a>
-        <a href="https://www.facebook.com/profile.php?id=61572843686159" target="_blank"
-          ><img src="assets/logos/Facebook_Logo_Secondary.png" width="15" height="15" alt="Facebook"
-        /></a>
-      </p>
+      <p><strong>pt-shorts: Potidania Film Festival</strong> — Cinema at 850m.</p>
+      <p>Potidania, Dorida, Greece</p>
       <p style="margin-top: 10px">
-        <a href="/2025/" style="color: white; font-weight: bold">&larr; 2025 Edition</a>
+        Contact:
+        <a href="mailto:info@pt-shorts.gr">info@pt-shorts.gr</a>
+        &nbsp;&middot;&nbsp;
+        <a href="mailto:communication@pt-shorts.gr">communication@pt-shorts.gr</a>
       </p>
-      <p style="margin-top: 8px; font-size: 0.85em">
-        <a href="/2025/#about" style="color: #ccc">Festival Overview</a>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/ptshorts_filmfestival/" target="_blank" rel="noopener noreferrer"
+          >Instagram</a
+        >
+        <a href="https://www.facebook.com/profile.php?id=61572843686159" target="_blank" rel="noopener noreferrer"
+          >Facebook</a
+        >
+        <a href="https://www.tiktok.com/tag/phshorts" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a
+          href="https://www.linkedin.com/company/pt-shorts-potidania-film-festival"
+          target="_blank"
+          rel="noopener noreferrer"
+          >LinkedIn</a
+        >
+        <a href="https://www.youtube.com/@pt-shortsPotidaniaFilmFestival" target="_blank" rel="noopener noreferrer"
+          >YouTube</a
+        >
+      </div>
+      <p class="footer-links">
+        Previous editions:
+        <a href="/2026/">2026</a>
         &nbsp;&middot;&nbsp;
-        <a href="/2025/#awards" style="color: #ccc">pt-shorts Awards 2025</a>
-        &nbsp;&middot;&nbsp;
-        <a href="/2025/#jury" style="color: #ccc">Festival Jury 2025</a>
-        &nbsp;&middot;&nbsp;
-        <a href="/2025/#masterclasses" style="color: #ccc">Masterclasses 2025</a>
-        &nbsp;&middot;&nbsp;
-        <a href="/2025/#sponsors" style="color: #ccc">Sponsors / Partners 2025</a>
+        <a href="/2025/">2025</a>
       </p>
+      <p class="footer-links">&copy; 2027 pt-shorts: Potidania Film Festival</p>
     </footer>
 
     <script>
@@ -821,7 +955,7 @@
 
       // Highlighting sections on scroll
       window.addEventListener('scroll', () => {
-        const sections = document.querySelectorAll('section')
+        const sections = document.querySelectorAll('section[id]')
         const navLinks = document.querySelectorAll('.topnav a.nav-link')
         const navEl = document.getElementById('myTopnav')
         const topOffset = Math.max(navEl.offsetHeight, 50) + 10
@@ -834,44 +968,20 @@
           }
         })
 
-        // Fallback for bottom of page
         if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 10) {
           if (sections.length > 0) {
-            const lastSection = sections[sections.length - 1]
-            const rect = lastSection.getBoundingClientRect()
-            if (rect.top < window.innerHeight && rect.bottom >= 0) {
-              currentSectionId = lastSection.id
-            }
+            currentSectionId = sections[sections.length - 1].id
           }
         }
 
-        // Fallback for top of page
         if (window.scrollY < 50) {
-          const firstSection = sections[0]
-          if (firstSection) {
-            currentSectionId = firstSection.id
-          }
+          currentSectionId = sections[0] ? sections[0].id : ''
         }
 
         navLinks.forEach((link) => {
           link.classList.remove('active')
           if (link.getAttribute('href') === `#${currentSectionId}`) {
             link.classList.add('active')
-          }
-        })
-      })
-    </script>
-
-    <script>
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', function (e) {
-          e.preventDefault()
-          const targetSection = document.querySelector(this.getAttribute('href'))
-          if (targetSection) {
-            targetSection.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start', // Ensures the heading aligns at the top
-            })
           }
         })
       })

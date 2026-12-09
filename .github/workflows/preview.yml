@@ -1,0 +1,146 @@
+name: Surge preview
+
+# Ephemeral preview of docs/ at https://pt-shorts-<branch>.surge.sh
+# Requires repo secret: SURGE_TOKEN (run `npx surge token` once, logged in locally).
+#
+# Each push to a non-main branch posts a commit comment ("preparing preview") and
+# then edits that same comment with the deployed URL (or the failure).
+
+on:
+  push:
+    branches-ignore: [main]
+  delete:
+    branches-ignore: [main]
+
+concurrency:
+  group: surge-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Compute preview domain
+        id: domain
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          slug=$(printf '%s' "$REF_NAME" \
+            | tr '[:upper:]' '[:lower:]' \
+            | sed -e 's#[/_]#-#g' -e 's#[^a-z0-9-]##g' -e 's#-\{2,\}#-#g' -e 's#^-##' -e 's#-$##' \
+            | cut -c1-40)
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          echo "url=https://pt-shorts-${slug}.surge.sh" >> "$GITHUB_OUTPUT"
+
+      - name: Announce preview in progress
+        id: comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          cat > /tmp/comment.md <<EOF
+          ### ⏳ Preview is being prepared
+
+          The Surge preview for branch \`$BRANCH\` is building. This comment will be updated with the preview URL once the deploy finishes.
+          EOF
+          comment_id=$(gh api --method POST "repos/$REPO/commits/$SHA/comments" \
+            -f body="$(cat /tmp/comment.md)" --jq .id)
+          echo "id=$comment_id" >> "$GITHUB_OUTPUT"
+
+      - name: Check surge credentials
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          if [ -z "$SURGE_TOKEN" ]; then
+            echo "::error::Missing SURGE_TOKEN repository secret."
+            exit 1
+          fi
+
+      - name: Deploy docs/ to surge
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+          DOMAIN: ${{ steps.domain.outputs.url }}
+        run: npx --yes surge@0.23.1 ./docs "$DOMAIN"
+
+      - name: Summary
+        run: |
+          echo "### Preview deployed" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "<${{ steps.domain.outputs.url }}>" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update preview comment
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMENT_ID: ${{ steps.comment.outputs.id }}
+          DOMAIN: ${{ steps.domain.outputs.url }}
+          BRANCH: ${{ github.ref_name }}
+          SHA_SHORT: ${{ github.sha }}
+          STATUS: ${{ job.status }}
+        run: |
+          if [ -z "$COMMENT_ID" ]; then
+            echo "::warning::No preview comment to update."
+            exit 0
+          fi
+
+          if [ "$STATUS" = "success" ]; then
+            cat > /tmp/comment.md <<EOF
+          ### ✅ Preview ready
+
+          **<$DOMAIN>**
+
+          Branch \`$BRANCH\` · commit ${SHA_SHORT:0:7} · the preview is replaced on every push and torn down when the branch is deleted.
+          EOF
+          else
+            cat > /tmp/comment.md <<EOF
+          ### ❌ Preview failed
+
+          The Surge deploy for branch \`$BRANCH\` (commit ${SHA_SHORT:0:7}) did not finish. Check the workflow run for details.
+          EOF
+          fi
+
+          gh api --method PATCH "repos/$REPO/comments/$COMMENT_ID" \
+            -f body="$(cat /tmp/comment.md)"
+
+  teardown:
+    if: github.event_name == 'delete'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Compute preview domain
+        id: domain
+        env:
+          REF_NAME: ${{ github.event.ref }}
+        run: |
+          slug=$(printf '%s' "$REF_NAME" \
+            | tr '[:upper:]' '[:lower:]' \
+            | sed -e 's#[/_]#-#g' -e 's#[^a-z0-9-]##g' -e 's#-\{2,\}#-#g' -e 's#^-##' -e 's#-$##' \
+            | cut -c1-40)
+          echo "url=https://pt-shorts-${slug}.surge.sh" >> "$GITHUB_OUTPUT"
+
+      - name: Tear down preview
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+          DOMAIN: ${{ steps.domain.outputs.url }}
+        run: |
+          if [ -z "$SURGE_TOKEN" ]; then
+            echo "::error::Missing SURGE_TOKEN repository secret."
+            exit 1
+          fi
+          npx --yes surge@0.23.1 teardown "$DOMAIN"

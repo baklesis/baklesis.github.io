@@ -102,6 +102,55 @@
         display: none;
       }
 
+      /* ---------- Editions dropdown ---------- */
+      .topnav .nav-dropdown {
+        position: relative;
+      }
+
+      .topnav .nav-dropdown summary {
+        display: block;
+        cursor: pointer;
+        color: #f2f2f2;
+        text-align: center;
+        padding: 14px 16px;
+        font-size: 17px;
+        list-style: none;
+        user-select: none;
+      }
+
+      .topnav .nav-dropdown summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .topnav .nav-dropdown summary::after {
+        content: '\25BE';
+        margin-left: 6px;
+        font-size: 0.75em;
+      }
+
+      .topnav .nav-dropdown summary:hover,
+      .topnav .nav-dropdown[open] summary {
+        background-color: var(--accent-color);
+        color: black;
+      }
+
+      .topnav .nav-dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 190px;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--secondary-color);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      }
+
+      .topnav .nav-dropdown-menu a {
+        float: none;
+        text-align: left;
+        white-space: nowrap;
+      }
+
       @media screen and (max-width: 600px) {
         .topnav {
           min-height: 48px;
@@ -118,9 +167,25 @@
           top: 0;
         }
 
-        .topnav.responsive a {
+        .topnav .nav-dropdown {
+          display: none;
+        }
+
+        .topnav.responsive a,
+        .topnav.responsive .nav-dropdown {
           float: none;
           display: block;
+          text-align: center;
+        }
+
+        .topnav.responsive .nav-dropdown-menu {
+          position: static;
+          min-width: 0;
+          box-shadow: none;
+          background-color: rgba(0, 0, 0, 0.15);
+        }
+
+        .topnav.responsive .nav-dropdown-menu a {
           text-align: center;
         }
       }
@@ -133,6 +198,7 @@
         .topnav {
           display: flex;
           justify-content: center;
+          overflow: visible;
         }
       }
 
@@ -313,6 +379,13 @@
 
     <nav class="topnav" id="myTopnav">
       <a href="/" class="nav-link">2027</a>
+      <details class="nav-dropdown">
+        <summary>Editions</summary>
+        <div class="nav-dropdown-menu">
+          <a href="/2026/">2026 edition</a>
+          <a href="/2025/">2025 edition</a>
+        </div>
+      </details>
       <a href="#experience" class="nav-link">Experience</a>
       <a href="#gallery" class="nav-link">Gallery</a>
       <a href="#selection" class="nav-link">Selection &amp; Awards</a>
@@ -577,6 +650,17 @@
           nav.classList.remove('responsive')
         }
       })
+
+      // Close the editions dropdown when clicking elsewhere or pressing Escape
+      const editionsDropdown = document.querySelector('.topnav .nav-dropdown')
+      if (editionsDropdown) {
+        document.addEventListener('click', (e) => {
+          if (!editionsDropdown.contains(e.target)) editionsDropdown.removeAttribute('open')
+        })
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') editionsDropdown.removeAttribute('open')
+        })
+      }
 
       window.addEventListener('scroll', () => {
         const sections = document.querySelectorAll('section[id]')

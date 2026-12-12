@@ -67,23 +67,53 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background: rgba(0, 0, 0, 0.82);
-        backdrop-filter: saturate(160%) blur(14px);
-        -webkit-backdrop-filter: saturate(160%) blur(14px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: #000000;
+        border-bottom: 1px solid rgba(182, 112, 249, 0.55);
+        box-shadow:
+          0 6px 24px rgba(0, 0, 0, 0.45),
+          0 1px 0 rgba(255, 255, 255, 0.04);
       }
       .topnav a,
       .topnav summary {
-        color: #f2f2f2;
+        color: rgba(255, 255, 255, 0.6);
         text-decoration: none;
-        font-size: 0.95rem;
-        letter-spacing: 0.02em;
-        padding: 16px 16px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        padding: 20px 18px;
+        margin: 0;
         display: block;
         cursor: pointer;
         list-style: none;
         position: relative;
-        transition: color 0.25s;
+        transition: color 0.35s ease;
+      }
+      .topnav a.nav-link::before,
+      .topnav summary::before {
+        content: '';
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 13px;
+        height: 1px;
+        background: var(--accent-color);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.5s var(--ease);
+      }
+      .topnav a.nav-link:hover,
+      .topnav summary:hover,
+      .topnav .nav-dropdown[open] summary,
+      .topnav a.nav-link.active {
+        color: #fff;
+      }
+      .topnav a.nav-link:hover::before,
+      .topnav summary:hover::before,
+      .topnav .nav-dropdown[open] summary::before,
+      .topnav a.nav-link.active::before {
+        transform: scaleX(1);
+        transform-origin: left;
       }
       .topnav summary::-webkit-details-marker {
         display: none;
@@ -91,30 +121,17 @@
       .topnav summary::after {
         content: '\25BE';
         margin-left: 6px;
-        font-size: 0.75em;
-      }
-      .topnav a.nav-link::after {
-        content: '';
-        position: absolute;
-        left: 16px;
-        right: 16px;
-        bottom: 9px;
-        height: 2px;
-        background: var(--accent-color);
-        transform: scaleX(0);
+        font-size: 0.9em;
         transition: transform 0.3s var(--ease);
+        display: inline-block;
       }
-      .topnav a.nav-link:hover::after,
-      .topnav a.nav-link.active::after {
-        transform: scaleX(1);
-      }
-      .topnav a:hover,
-      .topnav summary:hover,
-      .topnav a.active {
-        color: var(--accent-color);
+      .topnav .nav-dropdown[open] summary::after {
+        transform: rotate(180deg);
       }
       .topnav a.social {
-        padding: 14px 8px;
+        padding: 0 9px;
+        line-height: 0;
+        background: none;
       }
       .topnav a.social img {
         display: block;
@@ -125,7 +142,11 @@
       }
       .topnav a.social:hover img {
         opacity: 1;
-        transform: translateY(-2px);
+        transform: scale(1.12);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
       }
       .nav-dropdown {
         position: relative;
@@ -135,7 +156,8 @@
         top: calc(100% + 4px);
         left: 0;
         min-width: 190px;
-        padding: 8px;
+        padding: 6px;
+        margin-top: 2px;
         background: #0e0e10;
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 14px;
@@ -143,12 +165,35 @@
         animation: pop 0.25s var(--ease);
       }
       .nav-dropdown-menu a {
-        padding: 10px 14px;
-        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 0;
+        border-radius: 10px;
         white-space: nowrap;
       }
       .nav-dropdown-menu a:hover {
-        background: rgba(182, 112, 249, 0.15);
+        background: rgba(255, 255, 255, 0.07);
+        color: #fff;
+      }
+      .topnav a.brand {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+        line-height: 0;
+      }
+      .topnav a.brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 40%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.3s var(--ease);
+      }
+      .topnav a.brand:hover img {
+        transform: scale(1.08) rotate(-4deg);
       }
       .topnav .icon {
         display: none;
@@ -167,10 +212,35 @@
           align-items: stretch;
           min-height: 52px;
         }
-        .topnav > a:not(.icon),
-        .topnav .nav-dropdown {
+        .topnav > a:not(.icon):not(.brand),
+        .nav-right {
           display: none;
           text-align: center;
+        }
+        .nav-right {
+          position: static;
+          flex-direction: column;
+        }
+        .nav-right .nav-dropdown-menu {
+          right: auto;
+        }
+        .nav-right .social {
+          padding: 10px 18px;
+          display: inline-block;
+        }
+        .topnav a.brand {
+          position: static;
+          transform: none;
+          display: block;
+          padding: 6px 16px;
+        }
+        .topnav a.nav-link::before,
+        .topnav summary::before {
+          display: none;
+        }
+        .topnav a,
+        .topnav summary {
+          padding: 14px 18px;
         }
         .topnav .icon {
           display: block;
@@ -178,12 +248,11 @@
           right: 8px;
           top: 0;
         }
-        .topnav.responsive > a:not(.icon),
-        .topnav.responsive .nav-dropdown {
+        .topnav.responsive > a:not(.icon):not(.brand) {
           display: block;
         }
-        .topnav a.nav-link::after {
-          display: none;
+        .topnav.responsive .nav-right {
+          display: flex;
         }
         .nav-dropdown-menu {
           position: static;
@@ -200,11 +269,16 @@
         text-align: center;
         overflow: hidden;
         background: #000;
+        height: calc(100vh - var(--nav-h, 56px));
+        height: calc(100svh - var(--nav-h, 56px));
+        min-height: 420px;
       }
       .hero > img.bg {
-        display: block;
+        position: absolute;
+        left: 0;
+        top: -25vh;
         width: 100%;
-        height: clamp(480px, 82vh, 780px);
+        height: calc(100% + 25vh);
         object-fit: cover;
         animation: slowzoom 18s ease-out both;
       }
@@ -276,10 +350,9 @@
         text-transform: uppercase;
         padding: 10px 20px;
         border-radius: 999px;
-        color: #f0d9ff;
-        background: rgba(182, 112, 249, 0.18);
-        border: 1px solid rgba(182, 112, 249, 0.55);
-        backdrop-filter: blur(6px);
+        background: #b670f9;
+        color: #000;
+        border: 0;
       }
 
       /* ---------- Buttons ---------- */
@@ -582,8 +655,6 @@
         height: auto;
         border-radius: 14px;
         display: block;
-      }
-      .sponsor-logo {
         margin-top: 30px;
       }
 
@@ -828,43 +899,60 @@
         left: 130%;
         transition: left 0.7s var(--ease);
       }
-      .btn-primary {
-        animation: glow 3.5s ease-in-out infinite;
-      }
-      @keyframes glow {
-        50% {
-          box-shadow: 0 14px 34px rgba(182, 112, 249, 0.6);
-        }
-      }
-      .hero-open {
+      .scroll-cue {
+        position: absolute;
+        left: 50%;
+        bottom: 26px;
+        z-index: 2;
+        width: 30px;
+        height: 48px;
+        margin-left: -15px;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        border-radius: 18px;
+        cursor: pointer;
+        display: block;
+        background: rgba(0, 0, 0, 0.25);
         animation:
-          rise 1s var(--ease) 0.3s both,
-          glow 3.5s ease-in-out 1.5s infinite;
+          rise 1s var(--ease) 1s both,
+          cue-pulse 2.4s ease-out 2s infinite;
+        transition:
+          transform 0.3s var(--ease),
+          border-color 0.3s,
+          background 0.3s,
+          box-shadow 0.3s;
       }
-      .hero::before {
+      .scroll-cue::after {
         content: '';
         position: absolute;
         left: 50%;
-        bottom: 22px;
-        width: 22px;
-        height: 36px;
-        z-index: 2;
-        margin-left: -11px;
-        border: 2px solid rgba(255, 255, 255, 0.7);
-        border-radius: 14px;
-        animation: rise 1s var(--ease) 1s both;
-      }
-      .hero-dot {
-        position: absolute;
-        left: 50%;
-        bottom: 40px;
+        top: 9px;
         width: 4px;
-        height: 8px;
+        height: 9px;
         margin-left: -2px;
-        z-index: 2;
         border-radius: 4px;
         background: #fff;
         animation: scrolldot 1.8s ease-in-out infinite;
+      }
+      .scroll-cue:hover,
+      .scroll-cue:focus-visible {
+        transform: scale(1.2) translateY(-3px);
+        border-color: var(--accent-color);
+        background: rgba(182, 112, 249, 0.25);
+        box-shadow: 0 0 22px rgba(182, 112, 249, 0.8);
+        outline: none;
+        animation: rise 1s var(--ease) 1s both;
+      }
+      .scroll-cue:hover::after {
+        background: var(--accent-color);
+      }
+      @keyframes cue-pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(182, 112, 249, 0.7);
+        }
+        70%,
+        100% {
+          box-shadow: 0 0 0 18px rgba(182, 112, 249, 0);
+        }
       }
       @keyframes scrolldot {
         0% {
@@ -915,34 +1003,39 @@
   <body>
     <div class="progress" id="progress"></div>
     <nav class="topnav" id="myTopnav">
+      <a href="#top" class="brand" aria-label="pt-shorts home"
+        ><img src="assets/logo-negative.svg" alt="pt-shorts logo"
+      /></a>
       <a href="#submit" class="nav-link">Submit</a>
       <a href="#about" class="nav-link">About</a>
-      <details class="nav-dropdown">
-        <summary>Editions</summary>
-        <div class="nav-dropdown-menu">
-          <a href="/2026/">2026 edition</a>
-          <a href="/2025/">2025 edition</a>
-        </div>
-      </details>
       <a href="#potidania" class="nav-link">Potidania</a>
       <a href="#team" class="nav-link">Team</a>
       <a href="#sponsors" class="nav-link">Sponsors</a>
-      <a
-        href="https://www.instagram.com/ptshorts_filmfestival/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="social"
-        aria-label="Instagram"
-        ><img src="assets/logos/Instagram_Glyph_White.svg" width="25" height="25" alt="Instagram"
-      /></a>
-      <a
-        href="https://www.facebook.com/profile.php?id=61572843686159"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="social"
-        aria-label="Facebook"
-        ><img src="assets/logos/Facebook_Logo_Secondary.png" width="25" height="25" alt="Facebook"
-      /></a>
+      <div class="nav-right">
+        <details class="nav-dropdown">
+          <summary>Editions</summary>
+          <div class="nav-dropdown-menu">
+            <a href="/2026/">2026 edition</a>
+            <a href="/2025/">2025 edition</a>
+          </div>
+        </details>
+        <a
+          href="https://www.instagram.com/ptshorts_filmfestival/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social"
+          aria-label="Instagram"
+          ><img src="assets/logos/Instagram_Glyph_White.svg" width="25" height="25" alt="Instagram"
+        /></a>
+        <a
+          href="https://www.facebook.com/profile.php?id=61572843686159"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social"
+          aria-label="Facebook"
+          ><img src="assets/logos/Facebook_Logo_Secondary.png" width="25" height="25" alt="Facebook"
+        /></a>
+      </div>
       <a href="javascript:void(0);" class="icon" onclick="toggleNav()" aria-label="Open menu">&#9776;</a>
     </nav>
 
@@ -955,7 +1048,6 @@
           alt="Audience watching a film at the open-air theatre in Potidania"
         />
         <div class="hero-content">
-          <img src="assets/logo-negative.svg" alt="pt-shorts logo" class="logo" />
           <h1>Cinema at <em>850m.</em></h1>
           <p>
             A short film festival bringing filmmakers, audiences, and stories from around the world together in the
@@ -963,7 +1055,7 @@
           </p>
           <p class="hero-open">Submissions for the 3rd pt-shorts are now open!</p>
         </div>
-        <span class="hero-dot"></span>
+        <a href="#submit" class="scroll-cue" aria-label="Scroll down"></a>
       </section>
 
       <!-- 02 OPEN CALL 2027 -->
@@ -1066,17 +1158,20 @@
             From film screenings under the stars to workshops, celebrations, and unexpected encounters, the second
             edition of pt-shorts was filled with stories beyond the screen.
           </p>
+          <!-- 2026 festival photos only. Adjust file names/count to your assets. -->
           <div class="gallery-grid">
-            <a><img loading="lazy" src="assets/2026/gallery-1.jpg" alt="Open-air screening at dusk" /></a>
+            <a><img loading="lazy" src="assets/2026/gallery-1.jpg" alt="Open-air screening at dusk in Potidania" /></a>
             <a><img loading="lazy" src="assets/2026/gallery-2.jpg" alt="A game of backgammon in the village" /></a>
             <a><img loading="lazy" src="assets/2026/gallery-3.jpg" alt="A cat resting on the village steps" /></a>
-            <a><img loading="lazy" src="assets/2026/gallery-4.jpg" alt="A visitor at the festival" /></a>
+            <a><img loading="lazy" src="assets/2026/gallery-4.jpg" alt="A visitor smiling during the festival" /></a>
             <a><img loading="lazy" src="assets/2026/gallery-5.jpg" alt="Festival guests watching the sunset" /></a>
             <a><img loading="lazy" src="assets/2026/gallery-6.jpg" alt="Sunset over the mountains of Dorida" /></a>
             <a
               ><img loading="lazy" src="assets/2026/gallery-7.jpg" alt="The village basketball court at golden hour"
             /></a>
-            <a><img loading="lazy" src="assets/2026/gallery-8.jpg" alt="The audience at the night screening" /></a>
+            <a
+              ><img loading="lazy" src="assets/2026/gallery-8.jpg" alt="The audience gathered for a night screening"
+            /></a>
           </div>
         </div>
       </section>
@@ -1222,7 +1317,7 @@
         </div>
       </section>
 
-      <!-- 11 TEAM -->
+      <!-- 12 TEAM -->
       <section class="band" id="team">
         <div class="container reveal">
           <h2>The Team</h2>
@@ -1335,7 +1430,7 @@
         </div>
       </section>
 
-      <!-- 12 SPONSORS & PARTNERS 2026 -->
+      <!-- 13 SPONSORS & PARTNERS 2026 -->
       <section class="band band-tint" id="partners">
         <div class="container reveal">
           <span class="eyebrow">Sponsors &amp; Partners — 2026</span>
@@ -1359,7 +1454,7 @@
         </div>
       </section>
 
-      <!-- 13 BECOME A SPONSOR 2027 -->
+      <!-- 14 BECOME A SPONSOR 2027 -->
       <section class="band band-dark" id="sponsors">
         <div class="container reveal">
           <span class="eyebrow">Become a Sponsor / Partner — 2027</span>
@@ -1386,7 +1481,7 @@
       </section>
     </main>
 
-    <!-- 14 FOOTER -->
+    <!-- 15 FOOTER -->
     <footer>
       <p><strong>pt-shorts: Potidania Film Festival</strong></p>
       <p>Cinema at 850m.</p>
@@ -1428,6 +1523,13 @@
       })
 
       const nav = document.getElementById('myTopnav')
+      const setNavH = () => {
+        if (!nav.classList.contains('responsive'))
+          document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px')
+      }
+      setNavH()
+      addEventListener('resize', setNavH)
+      addEventListener('load', setNavH)
       function toggleNav() {
         nav.classList.toggle('responsive')
       }
@@ -1530,11 +1632,7 @@
       // Hide missing gallery images instead of showing broken icons
       document
         .querySelectorAll('.gallery-grid img, .awards-grid img')
-        .forEach((img) =>
-          img.addEventListener('error', () =>
-            (img.parentElement.classList.contains('awards-grid') ? img : img.parentElement).remove()
-          )
-        )
+        .forEach((img) => img.addEventListener('error', () => (img.closest('a') || img).remove()))
 
       // Active nav link on scroll
       window.addEventListener(

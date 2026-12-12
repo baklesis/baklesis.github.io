@@ -174,27 +174,6 @@
         background: rgba(255, 255, 255, 0.07);
         color: #fff;
       }
-      .topnav a.brand {
-        position: absolute;
-        left: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-        padding: 0;
-        margin: 0;
-        border-radius: 0;
-        line-height: 0;
-      }
-      .topnav a.brand img {
-        width: 40px;
-        height: 40px;
-        border-radius: 40%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.3s var(--ease);
-      }
-      .topnav a.brand:hover img {
-        transform: scale(1.08) rotate(-4deg);
-      }
       .topnav .icon {
         display: none;
         font-size: 1.4rem;
@@ -212,7 +191,7 @@
           align-items: stretch;
           min-height: 52px;
         }
-        .topnav > a:not(.icon):not(.brand),
+        .topnav > a:not(.icon),
         .nav-right {
           display: none;
           text-align: center;
@@ -228,12 +207,6 @@
           padding: 10px 18px;
           display: inline-block;
         }
-        .topnav a.brand {
-          position: static;
-          transform: none;
-          display: block;
-          padding: 6px 16px;
-        }
         .topnav a.nav-link::before,
         .topnav summary::before {
           display: none;
@@ -248,7 +221,7 @@
           right: 8px;
           top: 0;
         }
-        .topnav.responsive > a:not(.icon):not(.brand) {
+        .topnav.responsive > a:not(.icon) {
           display: block;
         }
         .topnav.responsive .nav-right {
@@ -328,10 +301,12 @@
         }
       }
       .hero .logo {
-        width: 110px;
-        height: 110px;
-        border-radius: 40%;
-        object-fit: cover;
+        width: clamp(120px, 16vw, 180px);
+        height: auto;
+        display: block;
+        background: none;
+        mix-blend-mode: screen;
+        filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.35));
       }
       .hero h1 {
         font-size: clamp(2.6rem, 7vw, 5rem);
@@ -766,7 +741,7 @@
         color: #aaa;
       }
 
-      /* ---------- Display fonts ---------- */
+      /* ---------- Display font ---------- */
       .hero h1,
       .band h2,
       .number-value {
@@ -1003,14 +978,11 @@
   <body>
     <div class="progress" id="progress"></div>
     <nav class="topnav" id="myTopnav">
-      <a href="#top" class="brand" aria-label="pt-shorts home"
-        ><img src="assets/logo-negative.svg" alt="pt-shorts logo"
-      /></a>
       <a href="#submit" class="nav-link">Submit</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#potidania" class="nav-link">Potidania</a>
       <a href="#team" class="nav-link">Team</a>
-      <a href="#sponsors" class="nav-link">Sponsors</a>
+      <a href="#partners" class="nav-link">Sponsors</a>
       <div class="nav-right">
         <details class="nav-dropdown">
           <summary>Editions</summary>
@@ -1048,6 +1020,7 @@
           alt="Audience watching a film at the open-air theatre in Potidania"
         />
         <div class="hero-content">
+          <img src="assets/logo-negative.svg" alt="pt-shorts logo" class="logo" />
           <h1>Cinema at <em>850m.</em></h1>
           <p>
             A short film festival bringing filmmakers, audiences, and stories from around the world together in the

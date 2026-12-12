@@ -8,7 +8,7 @@ Static GitHub Pages site. No build step, no package manager, no tests.
 - Custom domain `pt-shorts.gr` — CNAME at repo root AND `docs/CNAME` both needed.
 - `git push origin main` → auto-deploys. No action / workflow file.
 - Pre-commit hooks via Husky: run `npm install` after clone. Hook runs `npm run format && git add -A && npm run validate`.
-- Feature-branch previews: `.github/workflows/preview.yml` deploys `docs/` to `https://pt-shorts-<branch>.surge.sh` on push, comments the URL on the commit, and tears the preview down when the branch is deleted. Requires the `SURGE_TOKEN` repo secret.
+- PR previews: `.github/workflows/preview.yml` deploys `docs/` to `https://pt-shorts-<branch>.surge.sh` when a same-repo PR is opened, updated, or reopened, comments the URL on the PR, and tears the preview down when the PR is closed or merged. Fork PRs are skipped because they cannot access the `SURGE_TOKEN` repo secret.
 
 ## Validation (`npm run validate`)
 

@@ -3,13 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta property="og:image" content="https://pt-shorts.gr/docs/assets/logo-negative.svg" />
+    <meta property="og:image" content="https://pt-shorts.gr/assets/logo-negative.svg" />
     <meta
       name="description"
       content="pt-shorts: Potidania Film Festival — cinema at 850m. Submissions for the 3rd edition are open on FilmFreeway until March 31, 2027."
     />
     <title>pt-shorts: Potidania Film Festival — 2027</title>
-    <link rel="icon" type="image/x-icon" href="/docs/assets/logo-negative.svg" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..800&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
         --primary-color: #000000;
@@ -20,211 +26,197 @@
         --text-color: #000000;
         --muted-color: #4a4a4a;
         --tint-color: #f7f6f9;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(20, 10, 40, 0.08);
+        --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
-
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-
       html {
         scroll-behavior: smooth;
       }
-
       body {
-        font-family: 'Arial', sans-serif;
-        line-height: 1.6;
-        background-color: var(--background-color);
+        font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+        line-height: 1.75;
+        background: var(--background-color);
         color: var(--text-color);
+        -webkit-font-smoothing: antialiased;
       }
-
-      ul,
-      ol {
-        padding-left: 30px;
+      a {
+        color: inherit;
       }
-
       .container {
         width: min(1100px, 90%);
         margin: 0 auto;
       }
 
-      /* ---------- Header ---------- */
-      header {
-        background-color: var(--primary-color);
-        color: white;
-        text-align: center;
-        padding: 1rem 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .logo {
-        width: 220px;
-        height: 220px;
-        border-radius: 40%;
-        object-fit: cover;
-      }
-
       /* ---------- Navigation ---------- */
       .topnav {
-        overflow: hidden;
         position: sticky;
-        background-color: var(--secondary-color);
         top: 0;
         z-index: 100;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: saturate(160%) blur(14px);
+        -webkit-backdrop-filter: saturate(160%) blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
-
-      .topnav a {
-        float: left;
-        display: block;
+      .topnav a,
+      .topnav summary {
         color: #f2f2f2;
-        text-align: center;
-        padding: 14px 16px;
         text-decoration: none;
-        font-size: 17px;
-      }
-
-      .topnav a:hover,
-      .topnav a.active {
-        background-color: var(--accent-color);
-        color: black;
-      }
-
-      .topnav a.social {
-        padding: 12px 10px;
-      }
-
-      .topnav a.social img {
-        display: block;
-      }
-
-      .topnav .icon {
-        display: none;
-      }
-
-      /* ---------- Editions dropdown ---------- */
-      .topnav .nav-dropdown {
-        position: relative;
-      }
-
-      .topnav .nav-dropdown summary {
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+        padding: 16px 16px;
         display: block;
         cursor: pointer;
-        color: #f2f2f2;
-        text-align: center;
-        padding: 14px 16px;
-        font-size: 17px;
         list-style: none;
-        user-select: none;
+        position: relative;
+        transition: color 0.25s;
       }
-
-      .topnav .nav-dropdown summary::-webkit-details-marker {
+      .topnav summary::-webkit-details-marker {
         display: none;
       }
-
-      .topnav .nav-dropdown summary::after {
+      .topnav summary::after {
         content: '\25BE';
         margin-left: 6px;
         font-size: 0.75em;
       }
-
-      .topnav .nav-dropdown summary:hover,
-      .topnav .nav-dropdown[open] summary {
-        background-color: var(--accent-color);
-        color: black;
-      }
-
-      .topnav .nav-dropdown-menu {
+      .topnav a.nav-link::after {
+        content: '';
         position: absolute;
-        top: 100%;
+        left: 16px;
+        right: 16px;
+        bottom: 9px;
+        height: 2px;
+        background: var(--accent-color);
+        transform: scaleX(0);
+        transition: transform 0.3s var(--ease);
+      }
+      .topnav a.nav-link:hover::after,
+      .topnav a.nav-link.active::after {
+        transform: scaleX(1);
+      }
+      .topnav a:hover,
+      .topnav summary:hover,
+      .topnav a.active {
+        color: var(--accent-color);
+      }
+      .topnav a.social {
+        padding: 14px 8px;
+      }
+      .topnav a.social img {
+        display: block;
+        opacity: 0.85;
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+      }
+      .topnav a.social:hover img {
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+      .nav-dropdown {
+        position: relative;
+      }
+      .nav-dropdown-menu {
+        position: absolute;
+        top: calc(100% + 4px);
         left: 0;
         min-width: 190px;
-        display: flex;
-        flex-direction: column;
-        background-color: var(--secondary-color);
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        padding: 8px;
+        background: #0e0e10;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+        animation: pop 0.25s var(--ease);
       }
-
-      .topnav .nav-dropdown-menu a {
-        float: none;
-        text-align: left;
+      .nav-dropdown-menu a {
+        padding: 10px 14px;
+        border-radius: 8px;
         white-space: nowrap;
       }
+      .nav-dropdown-menu a:hover {
+        background: rgba(182, 112, 249, 0.15);
+      }
+      .topnav .icon {
+        display: none;
+        font-size: 1.4rem;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+      }
 
-      @media screen and (max-width: 600px) {
+      @media (max-width: 700px) {
         .topnav {
-          min-height: 48px;
+          flex-direction: column;
+          align-items: stretch;
+          min-height: 52px;
         }
-
-        .topnav a {
-          display: none;
-        }
-
-        .topnav a.icon {
-          display: block;
-          position: absolute;
-          right: 16px;
-          top: 0;
-        }
-
+        .topnav > a:not(.icon),
         .topnav .nav-dropdown {
           display: none;
+          text-align: center;
         }
-
-        .topnav.responsive a,
-        .topnav.responsive .nav-dropdown {
-          float: none;
+        .topnav .icon {
           display: block;
-          text-align: center;
+          position: absolute;
+          right: 8px;
+          top: 0;
         }
-
-        .topnav.responsive .nav-dropdown-menu {
+        .topnav.responsive > a:not(.icon),
+        .topnav.responsive .nav-dropdown {
+          display: block;
+        }
+        .topnav a.nav-link::after {
+          display: none;
+        }
+        .nav-dropdown-menu {
           position: static;
-          min-width: 0;
           box-shadow: none;
-          background-color: rgba(0, 0, 0, 0.15);
-        }
-
-        .topnav.responsive .nav-dropdown-menu a {
-          text-align: center;
+          border: 0;
+          background: rgba(255, 255, 255, 0.05);
         }
       }
 
-      @media screen and (min-width: 600px) {
-        .topnav.responsive {
-          position: relative;
-        }
-
-        .topnav {
-          display: flex;
-          justify-content: center;
-          overflow: visible;
-        }
-      }
-
-      /* ---------- Hero ---------- */
+      /* ---------- Hero (header banner) ---------- */
       .hero {
         position: relative;
-        color: #ffffff;
+        color: #fff;
         text-align: center;
+        overflow: hidden;
+        background: #000;
       }
-
-      .hero img {
+      .hero > img.bg {
         display: block;
         width: 100%;
-        height: clamp(360px, 62vh, 620px);
+        height: clamp(480px, 82vh, 780px);
         object-fit: cover;
+        animation: slowzoom 18s ease-out both;
       }
-
+      @keyframes slowzoom {
+        from {
+          transform: scale(1.08);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
       .hero::after {
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.6) 100%);
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0.75) 100%);
       }
-
       .hero-content {
         position: absolute;
         inset: 0;
@@ -233,376 +225,692 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 18px;
+        gap: 20px;
         padding: 24px 20px;
         max-width: 900px;
         margin: 0 auto;
       }
-
-      .hero h1 {
-        font-size: clamp(2.4rem, 6vw, 4.2rem);
-        line-height: 1.05;
-        letter-spacing: -0.02em;
+      .hero-content > * {
+        animation: rise 1s var(--ease) both;
       }
-
+      .hero-content > :nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .hero-content > :nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .hero-content > :nth-child(4) {
+        animation-delay: 0.3s;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+      }
+      .hero .logo {
+        width: 110px;
+        height: 110px;
+        border-radius: 40%;
+        object-fit: cover;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 7vw, 5rem);
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+      }
       .hero p {
         font-size: clamp(1rem, 1.6vw, 1.2rem);
-        max-width: 720px;
+        max-width: 680px;
+        color: rgba(255, 255, 255, 0.9);
       }
-
       .hero .hero-open {
         font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        font-size: 0.95rem;
+        padding: 10px 20px;
+        border-radius: 999px;
         color: #f0d9ff;
+        background: rgba(182, 112, 249, 0.18);
+        border: 1px solid rgba(182, 112, 249, 0.55);
+        backdrop-filter: blur(6px);
       }
 
       /* ---------- Buttons ---------- */
       .btn {
         display: inline-block;
-        padding: 15px 30px;
+        padding: 15px 32px;
         border-radius: 999px;
         font-weight: 700;
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         text-decoration: none;
         transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease,
-          background 0.2s ease;
+          transform 0.25s var(--ease),
+          box-shadow 0.25s,
+          background 0.25s,
+          color 0.25s;
       }
-
       .btn-primary {
         background: linear-gradient(135deg, var(--accent-dark), var(--accent-color));
-        color: #ffffff;
+        color: #fff;
         box-shadow: 0 12px 24px rgba(142, 68, 173, 0.35);
       }
-
       .btn-primary:hover,
       .btn-primary:focus {
-        transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 18px 30px rgba(142, 68, 173, 0.45);
+        transform: translateY(-3px);
+        box-shadow: 0 18px 32px rgba(142, 68, 173, 0.45);
         background: linear-gradient(135deg, #a259e9, #d09cff);
       }
-
       .btn-outline {
         border: 2px solid var(--primary-color);
         color: var(--primary-color);
       }
-
-      .btn-outline:hover,
-      .btn-outline:focus {
-        background-color: var(--primary-color);
-        color: #ffffff;
+      .btn-outline:hover {
+        background: var(--primary-color);
+        color: #fff;
+      }
+      .button-row {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
       }
 
       /* ---------- Sections ---------- */
       .band {
-        padding: 56px 0;
-        scroll-margin-top: 56px;
+        padding: clamp(56px, 9vw, 104px) 0;
+        scroll-margin-top: 52px;
       }
-
       .band-tint {
-        background-color: var(--tint-color);
+        background: var(--tint-color);
       }
-
       .band-dark {
-        background-color: #0b0b0d;
+        background: #0b0b0d;
         color: #f4f4f4;
       }
-
-      .band-dark h2 {
-        color: #ffffff;
-        border-bottom-color: var(--accent-color);
-      }
-
       .band h2 {
-        font-size: clamp(1.6rem, 3vw, 2.2rem);
-        border-bottom: 3px solid var(--secondary-color);
-        padding-bottom: 10px;
-        margin-bottom: 22px;
+        font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 28px;
+        padding-bottom: 14px;
+        position: relative;
       }
-
+      .band h2::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 64px;
+        height: 4px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--accent-dark), var(--accent-color));
+      }
+      .band-dark h2 {
+        color: #fff;
+      }
+      .band p {
+        max-width: 760px;
+      }
       .band p + p {
-        margin-top: 14px;
+        margin-top: 16px;
       }
-
       .lead {
-        font-size: 1.1rem;
+        font-size: 1.2rem;
       }
-
       .tagline {
-        margin-top: 18px;
+        margin-top: 24px;
         font-weight: 700;
+        font-size: 1.15rem;
         color: var(--accent-dark);
       }
-
       .band-dark .tagline {
         color: #d9b3ff;
       }
-
-      .section-image {
-        max-width: 100%;
-        height: auto;
-        border-radius: 10px;
-        margin: 22px auto;
+      .eyebrow {
         display: block;
+        margin-bottom: 10px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-dark);
       }
-
-      .button-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        align-items: center;
-        margin-top: 26px;
+      .band-dark .eyebrow {
+        color: #d9b3ff;
       }
-
+      .badge {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 4px 14px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: #e9e4ef;
+        color: var(--muted-color);
+      }
       .deadline {
         display: inline-block;
-        margin-top: 18px;
-        padding: 10px 18px;
+        margin-top: 22px;
+        padding: 10px 20px;
         border-radius: 999px;
-        background-color: rgba(182, 112, 249, 0.15);
-        border: 1px solid rgba(182, 112, 249, 0.5);
         font-weight: 700;
+        background: rgba(182, 112, 249, 0.15);
+        border: 1px solid rgba(182, 112, 249, 0.5);
+      }
+      .section-image {
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius);
+        margin: 0 0 28px;
+        display: block;
+        box-shadow: var(--shadow);
+      }
+      .banner-image {
+        width: 100%;
+        height: clamp(220px, 38vw, 420px);
+        object-fit: cover;
+      }
+
+      /* scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.8s var(--ease),
+          transform 0.8s var(--ease);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
       }
 
       /* ---------- Numbers ---------- */
       .numbers-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 18px;
-        margin: 26px 0;
-        text-align: center;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
+        margin-top: 10px;
       }
-
+      .number-card {
+        padding: 28px 12px;
+        text-align: center;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition:
+          transform 0.3s var(--ease),
+          border-color 0.3s;
+      }
+      .number-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--accent-color);
+      }
       .number-value {
         display: block;
-        font-size: 2.3rem;
+        font-size: 2.8rem;
         font-weight: 800;
         line-height: 1.1;
-        color: var(--accent-dark);
-      }
-
-      .band-dark .number-value {
         color: #d09cff;
       }
-
       .number-label {
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--muted-color);
-      }
-
-      .band-dark .number-label {
+        letter-spacing: 0.08em;
         color: #c9c9c9;
       }
 
       /* ---------- Gallery ---------- */
       .gallery-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 24px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 32px;
       }
-
       .gallery-grid img {
         width: 100%;
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 1;
         object-fit: cover;
-        border-radius: 8px;
+        border-radius: 14px;
+        display: block;
+        transition:
+          transform 0.5s var(--ease),
+          filter 0.5s;
+      }
+      .gallery-grid a {
+        overflow: hidden;
+        border-radius: 14px;
         display: block;
       }
-
+      .gallery-grid a:hover img {
+        transform: scale(1.08);
+      }
+      .gallery-grid a:nth-child(1),
+      .gallery-grid a:nth-child(6) {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
       @media (max-width: 700px) {
         .gallery-grid {
           grid-template-columns: repeat(2, 1fr);
         }
       }
 
-      /* ---------- Film list ---------- */
-      .section-label {
+      /* ---------- Cards (selection, masterclasses) ---------- */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 18px;
+        margin-top: 32px;
+      }
+      .card {
+        padding: 26px;
+        border-radius: var(--radius);
+        background: #fff;
+        border: 1px solid #ece8f1;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.3s var(--ease),
+          box-shadow 0.3s,
+          border-color 0.3s;
+      }
+      .band-tint .card {
+        background: #fff;
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: var(--accent-color);
+        box-shadow: 0 18px 40px rgba(142, 68, 173, 0.18);
+      }
+      .card h3 {
+        font-size: 1.15rem;
+        line-height: 1.3;
+      }
+      .card .role {
+        color: var(--accent-dark);
         font-weight: 700;
-        margin-top: 22px;
-        margin-bottom: 6px;
+        font-size: 0.9rem;
+        margin: 4px 0 12px;
+      }
+      .card p {
+        font-size: 0.97rem;
+        color: var(--muted-color);
+      }
+      .awards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 36px;
+      }
+      .awards-grid img {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        display: block;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.4s var(--ease),
+          box-shadow 0.4s;
+      }
+      .awards-grid img:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(142, 68, 173, 0.25);
+      }
+      @media (max-width: 700px) {
+        .awards-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .partner-note {
+        margin-top: 28px;
+        padding: 18px 22px;
+        border-left: 4px solid var(--accent-color);
+        background: var(--tint-color);
+        border-radius: 0 12px 12px 0;
       }
 
-      .film-list {
-        margin-left: 30px;
+      .sponsor-logo {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        display: block;
       }
-
-      .film-list li {
-        padding: 6px 0;
-        border-bottom: 1px solid #eaeaea;
-      }
-
-      .film-list li:last-child {
-        border-bottom: none;
+      .sponsor-logo {
+        margin-top: 30px;
       }
 
       /* ---------- Team ---------- */
       .team-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(280px, 1fr));
-        gap: 10px;
-        margin-top: 24px;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 20px;
+        margin-top: 32px;
       }
-
-      @media screen and (max-width: 800px) {
-        .team-grid {
-          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        }
-      }
-
       .team-member {
-        background-color: var(--accent-color);
-        border-radius: 10px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        padding: 10px;
-        text-align: justify;
-        transition: transform 0.3s ease;
+        background: var(--accent-color);
+        border-radius: var(--radius);
+        padding: 22px;
         display: flex;
         flex-direction: column;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.35s var(--ease),
+          box-shadow 0.35s;
       }
-
       .team-member:hover {
-        transform: scale(1.03);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(142, 68, 173, 0.3);
       }
-
       .team-member img {
         display: block;
-        margin: auto;
+        margin: 0 auto 6px;
         width: 150px;
         height: 150px;
-        border-radius: 70%;
+        border-radius: 50%;
         object-fit: cover;
+        border: 4px solid rgba(255, 255, 255, 0.55);
       }
-
       .team-member h3 {
-        text-align: left;
-        margin-top: 10px;
-        margin-bottom: 5px;
+        margin-top: 12px;
       }
-
       .team-member h4 {
-        text-align: left;
-        margin-bottom: 5px;
+        margin-bottom: 8px;
+        font-weight: 600;
+        opacity: 0.8;
       }
-
       .bio {
         max-height: 150px;
-        max-width: 300px;
         overflow: hidden;
-        transition: max-height 0.3s ease;
         flex-grow: 1;
+        font-size: 0.93rem;
+        line-height: 1.6;
+        position: relative;
+        transition: max-height 0.5s var(--ease);
+        -webkit-mask-image: linear-gradient(#000 70%, transparent);
+        mask-image: linear-gradient(#000 70%, transparent);
       }
-
       .bio.expanded {
-        max-height: none;
+        max-height: 900px;
+        -webkit-mask-image: none;
+        mask-image: none;
       }
-
       .toggle-btn {
-        background-color: var(--secondary-color);
-        color: white;
-        border: none;
-        padding: 10px 15px;
-        cursor: pointer;
-        margin-top: 10px;
-        border-radius: 5px;
-        transition: background-color 0.3s ease;
         align-self: flex-start;
+        margin-top: 12px;
+        padding: 9px 18px;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        background: var(--secondary-color);
+        color: #fff;
+        font-weight: 600;
+        transition:
+          background 0.25s,
+          transform 0.25s;
       }
-
       .toggle-btn:hover {
-        background-color: #2980b9;
-      }
-
-      /* ---------- Awards / masterclasses ---------- */
-      .awards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 14px;
-        margin-top: 24px;
-      }
-
-      .awards-grid img {
-        width: 100%;
-        height: auto;
-        border-radius: 8px;
-        display: block;
-      }
-
-      .masterclass-list {
-        margin-top: 18px;
-      }
-
-      .masterclass-item {
-        margin-bottom: 22px;
-      }
-
-      .masterclass-item h3 {
-        font-size: 1.15rem;
-        margin-bottom: 4px;
-      }
-
-      .masterclass-item p {
-        margin-left: 0;
-      }
-
-      /* ---------- Sponsors ---------- */
-      .sponsor-logo {
-        max-width: 100%;
-        height: auto;
-        border-radius: 8px;
-        margin: 15px auto;
-        display: block;
+        background: #2a2a2a;
+        transform: translateX(3px);
       }
 
       /* ---------- Footer ---------- */
       footer {
-        background-color: var(--primary-color);
-        color: white;
+        background: var(--primary-color);
+        color: #fff;
         text-align: center;
-        padding: 30px 20px 36px;
+        padding: 56px 20px 40px;
       }
-
+      footer p + p {
+        margin-top: 6px;
+      }
       footer a {
-        color: #ffffff;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        transition:
+          color 0.25s,
+          border-color 0.25s;
       }
-
+      footer a:hover {
+        color: var(--accent-color);
+        border-color: var(--accent-color);
+      }
       .footer-socials {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 18px;
-        margin-top: 14px;
+        gap: 12px 22px;
+        margin-top: 8px;
       }
-
       .footer-links {
         margin-top: 18px;
         font-size: 0.9rem;
-        color: #cccccc;
+      }
+      .footer-small {
+        margin-top: 28px;
+        font-size: 0.85rem;
+        color: #aaa;
       }
 
-      .footer-links a {
-        color: #cccccc;
+      /* ---------- Display font ---------- */
+      .hero h1,
+      .band h2,
+      .card h3,
+      .team-member h3,
+      .number-value,
+      .tagline,
+      .lead {
+        font-family: var(--font-display);
+      }
+      .hero h1 {
+        font-weight: 800;
+        font-size: clamp(3rem, 9vw, 6.4rem);
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        text-shadow: 0 6px 40px rgba(0, 0, 0, 0.45);
+      }
+      .hero h1 em {
+        font-style: italic;
+        font-weight: 700;
+        color: #d9b3ff;
+      }
+      .band h2 {
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+      .lead {
+        font-weight: 600;
+        font-style: italic;
+        letter-spacing: -0.01em;
+      }
+      .tagline {
+        font-style: italic;
+        font-weight: 600;
+      }
+      .number-value {
+        font-weight: 800;
+        font-size: 3.2rem;
+      }
+      .card h3,
+      .team-member h3 {
+        font-weight: 700;
+        letter-spacing: -0.01em;
       }
 
-      @media (max-width: 768px) {
-        nav ul {
-          flex-direction: column;
-          align-items: center;
+      /* ---------- Motion ---------- */
+      .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 200;
+        pointer-events: none;
+        background: linear-gradient(90deg, var(--accent-dark), var(--accent-color));
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      .hero img.bg {
+        will-change: translate;
+      }
+      .hero-content {
+        will-change: translate, opacity;
+      }
+      .band h2::after {
+        width: 0;
+        transition: width 0.9s var(--ease) 0.25s;
+      }
+      .reveal.in h2::after {
+        width: 64px;
+      }
+      .reveal .eyebrow {
+        opacity: 0;
+        transform: translateX(-14px);
+        transition:
+          opacity 0.6s var(--ease),
+          transform 0.6s var(--ease);
+      }
+      .reveal.in .eyebrow {
+        opacity: 1;
+        transform: none;
+      }
+      .reveal .section-image {
+        clip-path: inset(0 0 100% 0 round 18px);
+        transition: clip-path 1.2s var(--ease) 0.1s;
+      }
+      .reveal.in .section-image {
+        clip-path: inset(0 0 0 0 round 18px);
+      }
+      .reveal .tagline {
+        opacity: 0;
+        transition: opacity 0.8s ease 0.5s;
+      }
+      .reveal.in .tagline {
+        opacity: 1;
+      }
+      .stagger {
+        opacity: 0;
+        transform: translateY(32px) scale(0.96);
+        transition:
+          opacity 0.7s var(--ease),
+          transform 0.7s var(--ease);
+      }
+      .stagger.in {
+        opacity: 1;
+        transform: none;
+      }
+      .team-member.stagger.in:hover,
+      .card.stagger.in:hover,
+      .number-card.stagger.in:hover {
+        transition-duration: 0.3s;
+        transition-delay: 0s !important;
+      }
+      .btn {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -80%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+        transform: skewX(-20deg);
+      }
+      .btn-primary:hover::after {
+        left: 130%;
+        transition: left 0.7s var(--ease);
+      }
+      .btn-primary {
+        animation: glow 3.5s ease-in-out infinite;
+      }
+      @keyframes glow {
+        50% {
+          box-shadow: 0 14px 34px rgba(182, 112, 249, 0.6);
+        }
+      }
+      .hero-open {
+        animation:
+          rise 1s var(--ease) 0.3s both,
+          glow 3.5s ease-in-out 1.5s infinite;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 22px;
+        width: 22px;
+        height: 36px;
+        z-index: 2;
+        margin-left: -11px;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        border-radius: 14px;
+        animation: rise 1s var(--ease) 1s both;
+      }
+      .hero-dot {
+        position: absolute;
+        left: 50%;
+        bottom: 40px;
+        width: 4px;
+        height: 8px;
+        margin-left: -2px;
+        z-index: 2;
+        border-radius: 4px;
+        background: #fff;
+        animation: scrolldot 1.8s ease-in-out infinite;
+      }
+      @keyframes scrolldot {
+        0% {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        40% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+      .gallery-grid a,
+      .awards-grid img {
+        will-change: transform;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .stagger,
+        .reveal .eyebrow,
+        .reveal .tagline {
+          opacity: 1;
+          transform: none;
+        }
+        .reveal .section-image {
+          clip-path: none;
+        }
+        .band h2::after {
+          width: 64px;
+        }
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
         }
       }
     </style>
   </head>
 
   <body>
-    <header>
-      <img src="assets/logo-negative.svg" alt="pt-shorts logo" class="logo" />
-    </header>
-
+    <div class="progress" id="progress"></div>
     <nav class="topnav" id="myTopnav">
       <a href="#submit" class="nav-link">Submit</a>
       <a href="#about" class="nav-link">About</a>
@@ -632,29 +940,33 @@
         aria-label="Facebook"
         ><img src="assets/logos/Facebook_Logo_Secondary.png" width="25" height="25" alt="Facebook"
       /></a>
-      <a href="javascript:void(0);" class="icon" onclick="toggleNav()" aria-label="Open menu"> &#9776; </a>
+      <a href="javascript:void(0);" class="icon" onclick="toggleNav()" aria-label="Open menu">&#9776;</a>
     </nav>
 
     <main>
-      <!-- HERO -->
+      <!-- 01 HERO / HEADER BANNER -->
       <section class="hero" id="top">
-        <img src="assets/2026/hero.jpg" alt="Audience watching a film at the open-air theatre in Potidania" />
+        <img
+          class="bg"
+          src="assets/2026/hero.jpg"
+          alt="Audience watching a film at the open-air theatre in Potidania"
+        />
         <div class="hero-content">
-          <h1>Cinema at 850m.</h1>
+          <img src="assets/logo-negative.svg" alt="pt-shorts logo" class="logo" />
+          <h1>Cinema at <em>850m.</em></h1>
           <p>
             A short film festival bringing filmmakers, audiences, and stories from around the world together in the
             mountain village of Potidania, Greece.
           </p>
           <p class="hero-open">Submissions for the 3rd pt-shorts are now open!</p>
-          <a class="btn btn-primary" href="https://filmfreeway.com/pt-shorts" target="_blank" rel="noopener noreferrer"
-            >Submit on FilmFreeway</a
-          >
         </div>
+        <span class="hero-dot"></span>
       </section>
 
-      <!-- OPEN CALL 2027 -->
+      <!-- 02 OPEN CALL 2027 -->
       <section class="band band-tint" id="submit">
-        <div class="container">
+        <div class="container reveal">
+          <span class="eyebrow">FilmFreeway — Open Call 2027</span>
           <h2>Your Film. Our Screen. 850m Above Sea Level.</h2>
           <p class="lead">
             Every film has a story to tell. Yours could be part of the next pt-shorts: Potidania Film Festival.
@@ -673,14 +985,14 @@
               rel="noopener noreferrer"
               >Submit on FilmFreeway</a
             >
-            <a class="btn btn-outline" href="#about">About the festival</a>
           </div>
         </div>
       </section>
 
-      <!-- ABOUT -->
+      <!-- 03 ABOUT -->
       <section class="band" id="about">
-        <div class="container">
+        <div class="container reveal">
+          <span class="eyebrow">About pt-shorts</span>
           <h2>More Than a Film Festival</h2>
           <p>
             Founded in 2025, pt-shorts: Potidania Film Festival brings independent cinema to the mountain village of
@@ -698,9 +1010,10 @@
         </div>
       </section>
 
-      <!-- PREVIOUS EDITION 2026 -->
+      <!-- 04 PREVIOUS EDITION 2026 -->
       <section class="band band-tint" id="edition-2026">
-        <div class="container">
+        <div class="container reveal">
+          <span class="eyebrow">Previous Edition — pt-shorts 2026</span>
           <h2>pt-shorts 2026</h2>
           <p>
             On July 25–26, 2026, the second pt-shorts: Potidania Film Festival brought filmmakers, film professionals,
@@ -710,58 +1023,169 @@
             With more than 600 attendees, the festival featured 12 short films from Greece and around the world, three
             masterclasses, one workshop, filmmaker conversations, an awards ceremony, and two DJ sets.
           </p>
+          <p>
+            From the screenings to the moments shared throughout the village, the second edition celebrated cinema,
+            creativity, and the people who make pt-shorts possible.
+          </p>
+        </div>
+      </section>
 
+      <!-- 05 NUMBERS -->
+      <section class="band band-dark" id="numbers">
+        <div class="container reveal">
+          <h2>pt-shorts 2026 in Numbers</h2>
           <div class="numbers-grid">
-            <div>
-              <span class="number-value">600+</span>
-              <span class="number-label">Festival attendees</span>
+            <div class="number-card">
+              <span class="number-value">600+</span><span class="number-label">Festival Attendees</span>
             </div>
-            <div>
-              <span class="number-value">12</span>
-              <span class="number-label">Short films</span>
+            <div class="number-card">
+              <span class="number-value">12</span><span class="number-label">Short Films</span>
             </div>
-            <div>
-              <span class="number-value">3</span>
-              <span class="number-label">Masterclasses</span>
+            <div class="number-card">
+              <span class="number-value">3</span><span class="number-label">Masterclasses</span>
             </div>
-            <div>
-              <span class="number-value">1</span>
-              <span class="number-label">Workshop</span>
+            <div class="number-card"><span class="number-value">1</span><span class="number-label">Workshop</span></div>
+            <div class="number-card">
+              <span class="number-value">2</span><span class="number-label">Days of Cinema</span>
             </div>
-            <div>
-              <span class="number-value">2</span>
-              <span class="number-label">Days of cinema</span>
-            </div>
-            <div>
-              <span class="number-value">6</span>
-              <span class="number-label">Awards</span>
-            </div>
-          </div>
-
-          <div class="gallery-grid">
-            <img src="assets/2026/gallery-1.jpg" alt="Open-air screening at dusk in Potidania" />
-            <img src="assets/2026/gallery-2.jpg" alt="A game of backgammon in the village" />
-            <img src="assets/2026/gallery-4.jpg" alt="A visitor smiling during the festival" />
-            <img src="assets/2026/gallery-5.jpg" alt="Festival guests watching the sunset" />
-            <img src="assets/2026/gallery-8.jpg" alt="The audience gathered for a night screening" />
-            <img src="assets/2026/gallery-9.jpg" alt="The road into Potidania at sunset" />
-          </div>
-
-          <div class="button-row">
-            <a class="btn btn-outline" href="/2026/">Explore the 2026 edition &rarr;</a>
+            <div class="number-card"><span class="number-value">6</span><span class="number-label">Awards</span></div>
           </div>
         </div>
       </section>
 
-      <!-- POTIDANIA -->
-      <section class="band" id="potidania">
-        <div class="container">
-          <h2>Potidania. Where Cinema Meets the Mountains.</h2>
+      <!-- 06 GALLERY 2026 -->
+      <section class="band" id="gallery">
+        <div class="container reveal">
+          <span class="eyebrow">Photo Gallery — 2026</span>
+          <h2>Moments from pt-shorts 2026</h2>
+          <p class="lead">Two days, countless moments.</p>
+          <p>
+            From film screenings under the stars to workshops, celebrations, and unexpected encounters, the second
+            edition of pt-shorts was filled with stories beyond the screen.
+          </p>
+          <div class="gallery-grid">
+            <a><img loading="lazy" src="assets/2026/gallery-1.jpg" alt="Open-air screening at dusk" /></a>
+            <a><img loading="lazy" src="assets/2026/gallery-2.jpg" alt="A game of backgammon in the village" /></a>
+            <a><img loading="lazy" src="assets/2026/gallery-3.jpg" alt="A cat resting on the village steps" /></a>
+            <a><img loading="lazy" src="assets/2026/gallery-4.jpg" alt="A visitor at the festival" /></a>
+            <a><img loading="lazy" src="assets/2026/gallery-5.jpg" alt="Festival guests watching the sunset" /></a>
+            <a><img loading="lazy" src="assets/2026/gallery-6.jpg" alt="Sunset over the mountains of Dorida" /></a>
+            <a
+              ><img loading="lazy" src="assets/2026/gallery-7.jpg" alt="The village basketball court at golden hour"
+            /></a>
+            <a><img loading="lazy" src="assets/2026/gallery-8.jpg" alt="The audience at the night screening" /></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 OFFICIAL SELECTION 2026 & AWARDS -->
+      <section class="band band-tint" id="selection">
+        <div class="container reveal">
+          <span class="eyebrow">Official Selection 2026 &amp; Awards</span>
+          <h2>2026 Official Selection</h2>
+          <p>
+            Twelve short films from Greece and around the world came together in Potidania for the second edition of
+            pt-shorts.
+          </p>
+          <p>
+            Through different cinematic perspectives and storytelling approaches, the selected films explored human
+            relationships, contemporary realities, and the complexities of everyday life.
+          </p>
+          <p>
+            Presented across three thematic sections — Endless Becoming, Cost of Living, and Time to Decay — the
+            programme celebrated the diversity of contemporary short filmmaking.
+          </p>
+          <div class="card-grid">
+            <div class="card"><h3>Endless Becoming</h3></div>
+            <div class="card"><h3>Cost of Living</h3></div>
+            <div class="card"><h3>Time to Decay</h3></div>
+          </div>
+          <div class="awards-grid">
+            <img
+              loading="lazy"
+              src="assets/awards/2026-1.jpg"
+              alt="Audience Award — Dust to Dust by Dimitris Papathanasis"
+            />
+            <img loading="lazy" src="assets/awards/2026-2.jpg" alt="Best Acting — Dimitris Drosos in Dust to Dust" />
+            <img loading="lazy" src="assets/awards/2026-3.jpg" alt="Best Acting — Sara Sandeva in Choice" />
+            <img loading="lazy" src="assets/awards/2026-4.jpg" alt="Jury Sweetheart — Touche Pipi by Léo Flor Soares" />
+            <img
+              loading="lazy"
+              src="assets/awards/2026-5.jpg"
+              alt="Special Mention — Or How to Disappear by Aggelogiorgas"
+            />
+            <img
+              loading="lazy"
+              src="assets/awards/2026-6.jpg"
+              alt="pt-shorts Award — BOEING 237 by Matthaios Anagnostopoulos and Michail Karafyllis"
+            />
+            <img
+              loading="lazy"
+              src="assets/awards/2026-7.jpg"
+              alt="Best Directing — Nothing and Everything by Lia Tsalta"
+            />
+            <img
+              loading="lazy"
+              src="assets/awards/2026-8.jpg"
+              alt="Best Screenplay — Choice by Jana Paunovska and Marko Crnogorski"
+            />
+            <img
+              loading="lazy"
+              src="assets/awards/2026-9.jpg"
+              alt="Best Picture — Dust to Dust by Dimitris Papathanasis"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 MASTERCLASSES & WORKSHOP 2026 -->
+      <section class="band" id="masterclasses">
+        <div class="container reveal">
+          <span class="eyebrow">Masterclasses &amp; Workshop 2026</span>
+          <h2>Beyond the Screen: Masterclasses &amp; Workshop</h2>
+          <p class="lead">Learning, creativity, and the exchange of ideas are at the heart of pt-shorts.</p>
+          <p>
+            The 2026 educational programme brought together established film professionals for three masterclasses and
+            one specialised workshop, exploring directing, acting, production, and cinematography.
+          </p>
+          <div class="card-grid">
+            <div class="card">
+              <h3>Thanasis Neofotistos</h3>
+              <p class="role">Director &amp; Screenwriter</p>
+              <p>From Short to Feature Film: The Journey of Thanasis Neofotistos</p>
+            </div>
+            <div class="card">
+              <h3>Antigoni Rota</h3>
+              <p class="role">Producer</p>
+              <p>From Idea to Audience</p>
+            </div>
+            <div class="card">
+              <h3>Argyris Pantazaras</h3>
+              <p class="role">Actor &amp; Director</p>
+              <p>The Anatomy of a Great Performance</p>
+            </div>
+            <div class="card">
+              <h3>Giannis Fotou</h3>
+              <p class="role">Director of Photography</p>
+              <p>From Script to Screen: Through the Eyes of a Cinematographer</p>
+            </div>
+          </div>
+          <p class="partner-note">
+            The workshop was supported by Educational Partner SAE Athens, which provided certificates of participation.
+          </p>
+        </div>
+      </section>
+
+      <!-- 09 POTIDANIA -->
+      <section class="band band-tint" id="potidania">
+        <div class="container reveal">
           <img
             src="assets/2026/potidania.jpg"
             alt="The village of Potidania on the slopes of Mount Trikorfo"
-            class="section-image"
+            class="section-image banner-image"
           />
+          <span class="eyebrow">Potidania — The Place</span>
+          <h2>Potidania. Where Cinema Meets the Mountains.</h2>
           <p>
             Nestled in the mountains of Dorida, at an altitude of 850 metres, Potidania is more than the home of
             pt-shorts. It is an essential part of the festival experience.
@@ -774,26 +1198,23 @@
             From open-air screenings beneath the summer sky to shared meals and conversations with locals, Potidania
             gives the festival its unique character.
           </p>
-          <p>
-            You can find more information about Potidania on the village’s
-            <a href="https://potidaneia.gr/" target="_blank" rel="noopener noreferrer">website</a>.
-          </p>
         </div>
       </section>
 
-      <!-- VOLUNTEERS -->
-      <section class="band band-tint" id="volunteers">
-        <div class="container">
-          <h2>The People Behind the Festival</h2>
+      <!-- 10 VOLUNTEERS -->
+      <section class="band" id="volunteers">
+        <div class="container reveal">
           <img
             src="assets/2026/team.jpg"
             alt="The pt-shorts 2026 volunteers in front of the open-air theatre"
             class="section-image"
           />
+          <span class="eyebrow">Volunteers</span>
+          <h2>The People Behind the Festival</h2>
+          <p>Behind every screening, event, and shared experience is a dedicated community of volunteers.</p>
           <p>
-            Behind every screening, event, and shared experience is a dedicated community of volunteers. From welcoming
-            filmmakers and audiences to coordinating activities and supporting festival operations, volunteers play an
-            essential role in bringing pt-shorts to life.
+            From welcoming filmmakers and audiences to coordinating activities and supporting festival operations,
+            volunteers play an essential role in bringing pt-shorts to life.
           </p>
           <p>
             Together with the people of Potidania, they help create something that goes beyond a film festival: a
@@ -803,9 +1224,9 @@
         </div>
       </section>
 
-      <!-- TEAM -->
+      <!-- 11 TEAM -->
       <section class="band" id="team">
-        <div class="container">
+        <div class="container reveal">
           <h2>The Team</h2>
           <div class="team-grid">
             <div class="team-member">
@@ -825,7 +1246,7 @@
                   betterment of their village.
                 </p>
               </div>
-              <button class="toggle-btn">Read More</button>
+              <button type="button" class="toggle-btn">Read More</button>
             </div>
             <div class="team-member">
               <img src="assets/old-photos/DanaiTheologou.jpeg" alt="Danai Theologou" />
@@ -842,7 +1263,7 @@
                   deep love for Potidania is the driving force behind her involvement in the organization.
                 </p>
               </div>
-              <button class="toggle-btn">Read More</button>
+              <button type="button" class="toggle-btn">Read More</button>
             </div>
             <div class="team-member">
               <img src="assets/stella-profile.png" alt="Stella Theologou" />
@@ -860,7 +1281,7 @@
                   between film, community, and the breathtaking beauty of the mountains that surround it.
                 </p>
               </div>
-              <button class="toggle-btn">Read More</button>
+              <button type="button" class="toggle-btn">Read More</button>
             </div>
             <div class="team-member">
               <img src="assets/old-photos/tsatou_profile.jpeg" alt="Olga Tsatou" />
@@ -877,7 +1298,7 @@
                   short and feature films.
                 </p>
               </div>
-              <button class="toggle-btn">Read More</button>
+              <button type="button" class="toggle-btn">Read More</button>
             </div>
             <div class="team-member">
               <img src="assets/old-photos/stagakis_profile.png" alt="George Stagakis" />
@@ -892,7 +1313,7 @@
                   a commercial for an NGO.
                 </p>
               </div>
-              <button class="toggle-btn">Read More</button>
+              <button type="button" class="toggle-btn">Read More</button>
             </div>
             <div class="team-member">
               <img src="assets/old-photos/avlamis_profile copy.png" alt="Konstantinos R. Avlamis" />
@@ -910,15 +1331,40 @@
                   have enabled him to craft compelling narratives and impactful visuals that resonate with audiences.
                 </p>
               </div>
-              <button class="toggle-btn">Read More</button>
+              <button type="button" class="toggle-btn">Read More</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- BECOME A SPONSOR 2027 -->
+      <!-- 12 SPONSORS & PARTNERS 2026 -->
+      <section class="band band-tint" id="partners">
+        <div class="container reveal">
+          <span class="eyebrow">Sponsors &amp; Partners — 2026</span>
+          <h2>Our 2026 Sponsors &amp; Partners</h2>
+          <p>
+            The second edition of pt-shorts was made possible thanks to the invaluable contribution of our
+            co-organisers, sponsors, educational and technical partners, media partners, local businesses, and
+            supporters.
+          </p>
+          <p>
+            Their support helped us bring independent cinema to Potidania, expand our educational programme, and welcome
+            filmmakers and audiences from Greece and abroad.
+          </p>
+          <p class="tagline">Thank you for being part of pt-shorts 2026.</p>
+          <img
+            class="sponsor-logo"
+            loading="lazy"
+            src="assets/sponsors/2026-sponsors.png"
+            alt="pt-shorts 2026 sponsors and partners"
+          />
+        </div>
+      </section>
+
+      <!-- 13 BECOME A SPONSOR 2027 -->
       <section class="band band-dark" id="sponsors">
-        <div class="container">
+        <div class="container reveal">
+          <span class="eyebrow">Become a Sponsor / Partner — 2027</span>
           <h2>Become a Sponsor. Support Cinema at 850m.</h2>
           <p>
             As pt-shorts prepares for its third edition, we welcome businesses, organisations, and creative partners who
@@ -933,29 +1379,26 @@
             are open to developing meaningful partnerships tailored to each organisation.
           </p>
           <p class="tagline">Let’s create the next chapter of pt-shorts together.</p>
-
-          <img
-            src="assets/sponsors/2026-sponsors.png"
-            alt="pt-shorts 2026 sponsors and partners"
-            class="sponsor-logo"
-          />
-
           <div class="button-row">
-            <a class="btn btn-primary" href="mailto:communication@pt-shorts.gr">Become a Sponsor</a>
+            <a class="btn btn-primary" href="mailto:communication@pt-shorts.gr"
+              >Become a Sponsor &rarr; Contact Our Team</a
+            >
           </div>
         </div>
       </section>
     </main>
 
+    <!-- 14 FOOTER -->
     <footer>
-      <p><strong>pt-shorts: Potidania Film Festival</strong> — Cinema at 850m.</p>
-      <p>Potidania, Dorida, Greece</p>
-      <p style="margin-top: 10px">
+      <p><strong>pt-shorts: Potidania Film Festival</strong></p>
+      <p>Cinema at 850m.</p>
+      <p style="margin-top: 18px">Potidania, Dorida, Greece</p>
+      <p style="margin-top: 18px">
         Contact:
-        <a href="mailto:info@pt-shorts.gr">info@pt-shorts.gr</a>
-        &nbsp;&middot;&nbsp;
+        <a href="mailto:info@pt-shorts.gr">info@pt-shorts.gr</a> &amp;
         <a href="mailto:communication@pt-shorts.gr">communication@pt-shorts.gr</a>
       </p>
+      <p style="margin-top: 18px">Follow us:</p>
       <div class="footer-socials">
         <a href="https://www.instagram.com/ptshorts_filmfestival/" target="_blank" rel="noopener noreferrer"
           >Instagram</a
@@ -980,7 +1423,7 @@
         &nbsp;&middot;&nbsp;
         <a href="/2025/">2025</a>
       </p>
-      <p class="footer-links">&copy; 2027 pt-shorts: Potidania Film Festival</p>
+      <p class="footer-small">&copy; 2027 pt-shorts: Potidania Film Festival</p>
     </footer>
 
     <script>
@@ -991,72 +1434,131 @@
           button.textContent = bio.classList.contains('expanded') ? 'Read Less' : 'Read More'
         })
       })
-    </script>
 
-    <script>
+      const nav = document.getElementById('myTopnav')
       function toggleNav() {
-        const nav = document.getElementById('myTopnav')
         nav.classList.toggle('responsive')
       }
-
-      // Close mobile menu when a nav link is clicked
-      document.querySelectorAll('.topnav a:not(.icon)').forEach((link) => {
-        link.addEventListener('click', () => {
-          document.getElementById('myTopnav').classList.remove('responsive')
-        })
-      })
-
-      // Close mobile menu when tapping outside
+      document
+        .querySelectorAll('.topnav a:not(.icon)')
+        .forEach((l) => l.addEventListener('click', () => nav.classList.remove('responsive')))
       document.addEventListener('click', (e) => {
-        const nav = document.getElementById('myTopnav')
-        if (nav.classList.contains('responsive') && !nav.contains(e.target)) {
-          nav.classList.remove('responsive')
-        }
+        if (nav.classList.contains('responsive') && !nav.contains(e.target)) nav.classList.remove('responsive')
       })
 
-      // Close the editions dropdown when clicking elsewhere or pressing Escape
-      const editionsDropdown = document.querySelector('.topnav .nav-dropdown')
-      if (editionsDropdown) {
-        document.addEventListener('click', (e) => {
-          if (!editionsDropdown.contains(e.target)) editionsDropdown.removeAttribute('open')
+      const dd = document.querySelector('.nav-dropdown')
+      document.addEventListener('click', (e) => {
+        if (!dd.contains(e.target)) dd.removeAttribute('open')
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') dd.removeAttribute('open')
+      })
+
+      // Scroll reveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('in')
+              io.unobserve(en.target)
+            }
+          })
+        },
+        { threshold: 0.12 }
+      )
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+
+      // Staggered reveal for grid children
+      document
+        .querySelectorAll('.numbers-grid, .gallery-grid, .awards-grid, .card-grid, .team-grid')
+        .forEach((grid) => {
+          ;[...grid.children].forEach((c, i) => {
+            c.classList.add('stagger')
+            c.style.transitionDelay = (i % 4) * 90 + 'ms'
+            io.observe(c)
+          })
         })
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') editionsDropdown.removeAttribute('open')
-        })
+
+      // Count-up numbers
+      const counter = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return
+            const el = en.target,
+              m = el.dataset.v.match(/^(\d+)(.*)$/)
+            counter.unobserve(el)
+            if (!m || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+            const end = +m[1],
+              t0 = performance.now(),
+              dur = 1400
+            const tick = (t) => {
+              const p = Math.min((t - t0) / dur, 1),
+                e = 1 - Math.pow(1 - p, 4)
+              el.textContent = Math.round(end * e) + m[2]
+              if (p < 1) requestAnimationFrame(tick)
+            }
+            requestAnimationFrame(tick)
+          })
+        },
+        { threshold: 0.6 }
+      )
+      document.querySelectorAll('.number-value').forEach((el) => {
+        el.dataset.v = el.textContent
+        counter.observe(el)
+      })
+
+      // Scroll progress + hero parallax
+      const bar = document.getElementById('progress'),
+        heroBg = document.querySelector('.hero img.bg'),
+        heroC = document.querySelector('.hero-content')
+      let ticking = false
+      function onScroll() {
+        const y = window.scrollY,
+          max = document.documentElement.scrollHeight - innerHeight
+        bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')'
+        if (y < innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          heroBg.style.translate = '0 ' + y * 0.25 + 'px'
+          heroC.style.translate = '0 ' + y * 0.12 + 'px'
+          heroC.style.opacity = Math.max(0, 1 - y / (innerHeight * 0.75))
+        }
+        ticking = false
       }
-
-      // Highlighting sections on scroll
-      window.addEventListener('scroll', () => {
-        const sections = document.querySelectorAll('section[id]')
-        const navLinks = document.querySelectorAll('.topnav a.nav-link')
-        const navEl = document.getElementById('myTopnav')
-        const topOffset = Math.max(navEl.offsetHeight, 50) + 10
-        let currentSectionId = ''
-
-        sections.forEach((section) => {
-          const rect = section.getBoundingClientRect()
-          if (rect.top <= topOffset && rect.bottom >= topOffset) {
-            currentSectionId = section.id
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true
+            requestAnimationFrame(onScroll)
           }
-        })
+        },
+        { passive: true }
+      )
+      onScroll()
 
-        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 10) {
-          if (sections.length > 0) {
-            currentSectionId = sections[sections.length - 1].id
-          }
-        }
+      // Hide missing gallery images instead of showing broken icons
+      document
+        .querySelectorAll('.gallery-grid img, .awards-grid img')
+        .forEach((img) =>
+          img.addEventListener('error', () =>
+            (img.parentElement.classList.contains('awards-grid') ? img : img.parentElement).remove()
+          )
+        )
 
-        if (window.scrollY < 50) {
-          currentSectionId = sections[0] ? sections[0].id : ''
-        }
-
-        navLinks.forEach((link) => {
-          link.classList.remove('active')
-          if (link.getAttribute('href') === `#${currentSectionId}`) {
-            link.classList.add('active')
-          }
-        })
-      })
+      // Active nav link on scroll
+      window.addEventListener(
+        'scroll',
+        () => {
+          const links = document.querySelectorAll('.topnav a.nav-link')
+          const off = nav.offsetHeight + 40
+          let cur = ''
+          document.querySelectorAll('section[id]').forEach((s) => {
+            const r = s.getBoundingClientRect()
+            if (r.top <= off && r.bottom >= off) cur = s.id
+          })
+          links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + cur))
+        },
+        { passive: true }
+      )
     </script>
   </body>
 </html>

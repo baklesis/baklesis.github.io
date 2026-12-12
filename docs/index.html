@@ -13,6 +13,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..800&display=swap"
       rel="stylesheet"
     />
@@ -28,6 +32,7 @@
         --tint-color: #f7f6f9;
         --radius: 18px;
         --shadow: 0 10px 30px rgba(20, 10, 40, 0.08);
+        --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
         --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
@@ -684,22 +689,20 @@
         gap: 12px 22px;
         margin-top: 8px;
       }
-      .footer-links {
-        margin-top: 18px;
-        font-size: 0.9rem;
-      }
       .footer-small {
         margin-top: 28px;
         font-size: 0.85rem;
         color: #aaa;
       }
 
-      /* ---------- Display font ---------- */
+      /* ---------- Display fonts ---------- */
       .hero h1,
       .band h2,
+      .number-value {
+        font-family: var(--display);
+      }
       .card h3,
       .team-member h3,
-      .number-value,
       .tagline,
       .lead {
         font-family: var(--font-display);
@@ -1095,11 +1098,6 @@
             Presented across three thematic sections — Endless Becoming, Cost of Living, and Time to Decay — the
             programme celebrated the diversity of contemporary short filmmaking.
           </p>
-          <div class="card-grid">
-            <div class="card"><h3>Endless Becoming</h3></div>
-            <div class="card"><h3>Cost of Living</h3></div>
-            <div class="card"><h3>Time to Decay</h3></div>
-          </div>
           <div class="awards-grid">
             <img
               loading="lazy"
@@ -1417,12 +1415,6 @@
           >YouTube</a
         >
       </div>
-      <p class="footer-links">
-        Previous editions:
-        <a href="/2026/">2026</a>
-        &nbsp;&middot;&nbsp;
-        <a href="/2025/">2025</a>
-      </p>
       <p class="footer-small">&copy; 2027 pt-shorts: Potidania Film Festival</p>
     </footer>
 

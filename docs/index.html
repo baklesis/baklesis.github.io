@@ -68,7 +68,6 @@
         justify-content: center;
         align-items: center;
         background: #000000;
-        border-bottom: 1px solid rgba(182, 112, 249, 0.55);
         box-shadow:
           0 6px 24px rgba(0, 0, 0, 0.45),
           0 1px 0 rgba(255, 255, 255, 0.04);
@@ -267,7 +266,9 @@
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0.75) 100%);
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0.75) 100%),
+          linear-gradient(rgba(0, 0, 0, var(--dim, 0)), rgba(0, 0, 0, var(--dim, 0)));
       }
       .hero-content {
         position: absolute;
@@ -301,7 +302,7 @@
         }
       }
       .hero .logo {
-        width: clamp(120px, 16vw, 180px);
+        width: clamp(180px, 28vw, 360px);
         height: auto;
         display: block;
         background: none;
@@ -802,10 +803,10 @@
         transform-origin: left;
       }
       .hero img.bg {
-        will-change: translate;
+        will-change: translate, scale;
       }
       .hero-content {
-        will-change: translate, opacity;
+        will-change: translate, scale, opacity, filter;
       }
       .band h2::after {
         width: 0;
@@ -1020,7 +1021,7 @@
           alt="Audience watching a film at the open-air theatre in Potidania"
         />
         <div class="hero-content">
-          <img src="assets/logo-negative.svg" alt="pt-shorts logo" class="logo" />
+          <img src="assets/logo-hero.svg" alt="pt-shorts logo" class="logo" />
           <h1>Cinema at <em>850m.</em></h1>
           <p>
             A short film festival bringing filmmakers, audiences, and stories from around the world together in the
@@ -1574,32 +1575,53 @@
         counter.observe(el)
       })
 
-      // Scroll progress + hero parallax
+      // Scroll progress + smoothed hero transition
       const bar = document.getElementById('progress'),
-        heroBg = document.querySelector('.hero img.bg'),
-        heroC = document.querySelector('.hero-content')
-      let ticking = false
+        hero = document.querySelector('.hero'),
+        heroBg = hero.querySelector('img.bg'),
+        heroC = hero.querySelector('.hero-content'),
+        cue = hero.querySelector('.scroll-cue')
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+      let heroH = hero.offsetHeight,
+        target = 0,
+        cur = 0,
+        running = false
+      addEventListener('resize', () => {
+        heroH = hero.offsetHeight
+      })
+
+      function applyHero(y) {
+        if (reduce) return
+        const p = Math.min(Math.max(y / heroH, 0), 1)
+        const out = Math.min(p / 0.55, 1) // content is gone by ~55% of the hero
+        heroBg.style.translate = '0 ' + y * 0.3 + 'px'
+        heroBg.style.scale = 1 + p * 0.12
+        hero.style.setProperty('--dim', (p * 0.55).toFixed(3))
+        heroC.style.opacity = (1 - out).toFixed(3)
+        heroC.style.translate = '0 ' + (-out * 28).toFixed(1) + 'px'
+        heroC.style.scale = (1 - out * 0.05).toFixed(3)
+        heroC.style.filter = out > 0.02 ? 'blur(' + (out * 8).toFixed(1) + 'px)' : 'none'
+        if (cue) cue.style.opacity = Math.max(0, 1 - p * 6).toFixed(3)
+      }
+      function frame() {
+        cur += (target - cur) * 0.14
+        if (Math.abs(target - cur) < 0.3) {
+          cur = target
+          running = false
+        } else requestAnimationFrame(frame)
+        applyHero(cur)
+      }
       function onScroll() {
         const y = window.scrollY,
           max = document.documentElement.scrollHeight - innerHeight
         bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')'
-        if (y < innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          heroBg.style.translate = '0 ' + y * 0.25 + 'px'
-          heroC.style.translate = '0 ' + y * 0.12 + 'px'
-          heroC.style.opacity = Math.max(0, 1 - y / (innerHeight * 0.75))
+        target = Math.min(y, heroH * 1.2)
+        if (!running) {
+          running = true
+          requestAnimationFrame(frame)
         }
-        ticking = false
       }
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!ticking) {
-            ticking = true
-            requestAnimationFrame(onScroll)
-          }
-        },
-        { passive: true }
-      )
+      window.addEventListener('scroll', onScroll, { passive: true })
       onScroll()
 
       // Hide missing gallery images instead of showing broken icons

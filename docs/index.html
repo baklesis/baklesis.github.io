@@ -642,27 +642,12 @@
         border-color: var(--accent-color);
         box-shadow: 0 16px 36px rgba(124, 58, 237, 0.12);
       }
-      /* Masterclass cards: gentle left-to-right wave, runs on its own once visible (not hover-triggered) */
-      @keyframes card-wave {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-6px);
-        }
-      }
-      #masterclasses .card.in {
-        animation: card-wave 2.8s ease-in-out infinite;
-      }
-      #masterclasses .card.in:nth-child(2) {
-        animation-delay: 0.2s;
-      }
-      #masterclasses .card.in:nth-child(3) {
-        animation-delay: 0.4s;
-      }
-      #masterclasses .card.in:nth-child(4) {
-        animation-delay: 0.6s;
+      /* Masterclass cards: transform is scrubbed by scroll in JS, so don't transition it */
+      #masterclasses .card {
+        transition:
+          opacity 0.7s var(--ease),
+          box-shadow 0.3s var(--ease),
+          border-color 0.3s var(--ease);
       }
       .card h3 {
         font-family: var(--font-display);
@@ -1649,6 +1634,33 @@
       }
       window.addEventListener('scroll', onScroll, { passive: true })
       onScroll()
+
+      // Masterclass cards wave, scrubbed by scroll (reverses when scrolling up)
+      const mcSection = document.getElementById('masterclasses')
+      const mcCards = mcSection ? [...mcSection.querySelectorAll('.card')] : []
+      const mcReduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+      let mcRunning = false
+      function applyWave() {
+        mcRunning = false
+        if (mcReduce || !mcSection) return
+        const vh = innerHeight
+        const top = mcSection.getBoundingClientRect().top
+        const p = Math.min(Math.max((vh * 0.85 - top) / (vh * 0.5), 0), 1)
+        mcCards.forEach((card, i) => {
+          const local = Math.min(Math.max((p - i * 0.12) / 0.45, 0), 1)
+          const lift = -14 * Math.sin(local * Math.PI)
+          card.style.transform = 'translateY(' + lift.toFixed(1) + 'px)'
+        })
+      }
+      function onScrollWave() {
+        if (!mcRunning) {
+          mcRunning = true
+          requestAnimationFrame(applyWave)
+        }
+      }
+      addEventListener('scroll', onScrollWave, { passive: true })
+      addEventListener('resize', onScrollWave, { passive: true })
+      applyWave()
 
       // Hide missing gallery images instead of showing broken icons
       document

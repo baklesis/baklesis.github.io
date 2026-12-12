@@ -192,6 +192,8 @@
         .nav-right {
           position: static;
           flex-direction: column;
+          gap: 14px;
+          padding-bottom: 12px;
         }
         .nav-right .social {
           padding: 10px 18px;
@@ -347,11 +349,22 @@
       .hero .hero-subtitle .marquee-track > span {
         padding-right: 3em;
       }
-      .hero .hero-subtitle:hover > span:not(.marquee-track) {
-        visibility: hidden;
+      @media (hover: hover) and (pointer: fine) {
+        .hero .hero-subtitle:hover > span:not(.marquee-track) {
+          visibility: hidden;
+        }
+        .hero .hero-subtitle:hover .marquee-track {
+          animation: ticker-scroll 7s linear infinite;
+        }
       }
-      .hero .hero-subtitle:hover .marquee-track {
-        animation: ticker-scroll 7s linear infinite;
+      /* No ticker animation on touch devices or small screens */
+      @media (hover: none), (max-width: 700px) {
+        .hero .hero-subtitle .marquee-track {
+          animation: none;
+        }
+        .hero .hero-subtitle:hover > span:not(.marquee-track) {
+          visibility: visible;
+        }
       }
       @keyframes ticker-scroll {
         from {

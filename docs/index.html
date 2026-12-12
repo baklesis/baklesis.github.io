@@ -322,10 +322,37 @@
         font-size: clamp(0.95rem, 1.5vw, 1.1rem);
         color: #ffffff;
         background: var(--accent-dark);
-        border-radius: 999px;
+        border-radius: 16px;
         padding: 9px 22px;
         margin-top: 10px;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        overflow: hidden;
+        position: relative;
+      }
+      /* Cinema-ticker marquee: duplicated text scrolling left-to-right, on hover only */
+      .hero .hero-subtitle .marquee-track {
+        position: absolute;
+        top: 9px;
+        left: 22px;
+        display: flex;
+        width: max-content;
+        white-space: nowrap;
+      }
+      .hero .hero-subtitle .marquee-track > span {
+        padding-right: 3em;
+      }
+      .hero .hero-subtitle:hover .marquee-track {
+        animation: ticker-scroll 7s linear infinite;
+      }
+      @keyframes ticker-scroll {
+        from {
+          transform: translateX(-50%);
+        }
+        to {
+          transform: translateX(0);
+        }
       }
 
       /* ---------- Actionable Monochrome Buttons ---------- */
@@ -1033,7 +1060,13 @@
             A short film festival bringing filmmakers, audiences, and stories from around the world together in the
             mountain village of Potidania, Greece.
           </p>
-          <p class="hero-subtitle">Submissions for the 3rd edition are now open</p>
+          <p class="hero-subtitle">
+            <span>Submissions for the 3rd edition are now open</span>
+            <span class="marquee-track" aria-hidden="true"
+              ><span>Submissions for the 3rd edition are now open</span
+              ><span>Submissions for the 3rd edition are now open</span></span
+            >
+          </p>
         </div>
         <a href="#submit" class="scroll-cue" aria-label="Scroll down"></a>
       </section>

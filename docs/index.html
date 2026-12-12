@@ -289,7 +289,7 @@
         }
       }
       .hero .logo {
-        width: clamp(200px, 30vw, 400px);
+        width: clamp(215px, 32vw, 440px);
         margin-bottom: 12px;
         height: auto;
         display: block;
@@ -342,6 +342,9 @@
       }
       .hero .hero-subtitle .marquee-track > span {
         padding-right: 3em;
+      }
+      .hero .hero-subtitle:hover > span:not(.marquee-track) {
+        visibility: hidden;
       }
       .hero .hero-subtitle:hover .marquee-track {
         animation: ticker-scroll 7s linear infinite;
@@ -618,7 +621,7 @@
           gap: 6px;
         }
         .hero .logo {
-          width: clamp(140px, 44vw, 190px);
+          width: clamp(150px, 47vw, 205px);
         }
         .hero h1 {
           font-size: clamp(1.875rem, 8.25vw, 2.25rem);

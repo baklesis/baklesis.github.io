@@ -1,0 +1,144 @@
+name: Surge preview
+
+# Ephemeral preview of docs/ at https://pt-shorts-<branch>.surge.sh
+# Requires repo secret: SURGE_TOKEN (run `npx surge token` once, logged in locally).
+#
+# Deploys when a same-repo pull request is opened, updated, or reopened. Tears the
+# preview down when that PR is closed or merged. Fork PRs are skipped because
+# GitHub does not expose repository secrets to them.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+concurrency:
+  group: surge-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  deploy:
+    if: >
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Compute preview domain
+        id: domain
+        env:
+          REF_NAME: ${{ github.event.pull_request.head.ref }}
+        run: |
+          slug=$(printf '%s' "$REF_NAME" \
+            | tr '[:upper:]' '[:lower:]' \
+            | sed -e 's#[/_]#-#g' -e 's#[^a-z0-9-]##g' -e 's#-\{2,\}#-#g' -e 's#^-##' -e 's#-$##' \
+            | cut -c1-40)
+          echo "url=https://pt-shorts-${slug}.surge.sh" >> "$GITHUB_OUTPUT"
+
+      - name: Check surge credentials
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          if [ -z "$SURGE_TOKEN" ]; then
+            echo "::error::Missing SURGE_TOKEN repository secret."
+            exit 1
+          fi
+
+      - name: Deploy docs/ to surge
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+          DOMAIN: ${{ steps.domain.outputs.url }}
+        run: npx --yes surge@0.23.1 ./docs "$DOMAIN"
+
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          DOMAIN: ${{ steps.domain.outputs.url }}
+          SHA_SHORT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          cat > /tmp/comment.md <<EOF
+          <!-- surge-preview -->
+          ### ✅ Preview ready
+
+          **<$DOMAIN>**
+
+          Updated for commit ${SHA_SHORT:0:7}. This preview is replaced on every push and removed when the PR closes.
+          EOF
+          comment_id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq '.[] | select(.body | contains("<!-- surge-preview -->")) | .id' | tail -n 1)
+          if [ -n "$comment_id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$comment_id" \
+              -f body="$(cat /tmp/comment.md)"
+          else
+            gh api --method POST "repos/$REPO/issues/$PR/comments" \
+              -f body="$(cat /tmp/comment.md)"
+          fi
+
+  teardown:
+    if: >
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Compute preview domain
+        id: domain
+        env:
+          REF_NAME: ${{ github.event.pull_request.head.ref }}
+        run: |
+          slug=$(printf '%s' "$REF_NAME" \
+            | tr '[:upper:]' '[:lower:]' \
+            | sed -e 's#[/_]#-#g' -e 's#[^a-z0-9-]##g' -e 's#-\{2,\}#-#g' -e 's#^-##' -e 's#-$##' \
+            | cut -c1-40)
+          echo "url=https://pt-shorts-${slug}.surge.sh" >> "$GITHUB_OUTPUT"
+
+      - name: Check surge credentials
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          if [ -z "$SURGE_TOKEN" ]; then
+            echo "::error::Missing SURGE_TOKEN repository secret."
+            exit 1
+          fi
+
+      - name: Tear down preview
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+          DOMAIN: ${{ steps.domain.outputs.url }}
+        run: npx --yes surge@0.23.1 teardown "$DOMAIN"
+
+      - name: Mark preview removed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          comment_id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq '.[] | select(.body | contains("<!-- surge-preview -->")) | .id' | tail -n 1)
+          if [ -z "$comment_id" ]; then
+            echo "::warning::No preview comment to update."
+            exit 0
+          fi
+          cat > /tmp/comment.md <<EOF
+          <!-- surge-preview -->
+          ### 🗑️ Preview removed
+
+          The Surge preview for this PR has been torn down.
+          EOF
+          gh api --method PATCH "repos/$REPO/issues/comments/$comment_id" \
+            -f body="$(cat /tmp/comment.md)"
